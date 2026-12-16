@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Timetable</h1>
+<p><strong>Programme:</strong> {{ user.programme }} | <strong>Year:</strong> {{ user.year_of_study }}</p>
+<hr>
+<p><strong>Monday:</strong> 8:00 - 10:00 - Introduction to Computing</p>
+<p><strong>Tuesday:</strong> 10:00 - 12:00 - Communication Skills</p>
+<p><strong>Wednesday:</strong> 8:00 - 10:00 - Mathematics</p>
+<p><strong>Thursday:</strong> 2:00 - 4:00 - Programming</p>
+<p><strong>Friday:</strong> 10:00 - 12:00 - Computer Systems</p>
+<br>
+<a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+{% endblock %}
