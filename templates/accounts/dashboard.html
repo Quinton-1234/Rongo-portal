@@ -1,4 +1,17 @@
-{% extends "base.html" %}{% block content %}<h1>Student dashboard</h1><p>Welcome, {{ request.user.first_name }} {{ request.user.last_name }}.</p>
-<p><strong>Institutional email:</strong> {{ request.user.email }}</p><p><strong>Registration number:</strong> {{ request.user.registration_number }}</p>
-<p><strong>Programme:</strong> {{ request.user.programme }}</p><p><strong>Year:</strong> {{ request.user.year_of_study }}</p>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ user.first_name }} {{ user.last_name }}.</h1>
+<p><strong>Registration number:</strong> {{ user.registration_number }}</p>
+<p><strong>Programme:</strong> {{ user.programme }} | <strong>Year:</strong> {{ user.year_of_study }}</p>
+<hr>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+<a href="{% url 'exam_card' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🎓</div><strong>Exam Card</strong><br><small>View & download your exam card</small></a>
+<a href="{% url 'pay_fee' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">💳</div><strong>Pay Fee</strong><br><small>Pay fees & check balance</small></a>
+<a href="{% url 'timetable' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🗓️</div><strong>Timetable</strong><br><small>Class & exam timetable</small></a>
+<a href="{% url 'evaluations' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">⭐</div><strong>Course Evaluations</strong><br><small>Evaluate your courses</small></a>
+<a href="{% url 'gown' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">👨‍🎓</div><strong>Access Gown</strong><br><small>Apply for graduation gown</small></a>
+<a href="{% url 'rules' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">📜</div><strong>School Rules & Regulations</strong><br><small>Read university rules</small></a>
+<a href="{% url 'settings_page' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">⚙️</div><strong>Settings</strong><br><small>Password & profile</small></a>
+<a href="{% url 'logout' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🚪</div><strong>Log Out</strong><br><small>Sign out safely</small></a>
+</div>
+{% endblock %}
