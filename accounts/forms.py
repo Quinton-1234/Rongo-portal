@@ -39,5 +39,8 @@ class RegistrationForm(UserCreationForm):
             user.save()
         return user
 
-class EmailLoginForm(AuthenticationForm):
-    username = forms.EmailField(label="Institutional email")
+class RegistrationLoginForm(AuthenticationForm):
+    username = forms.CharField(label="Registration Number", max_length=40)
+
+class EmailLoginForm(RegistrationLoginForm):
+    pass

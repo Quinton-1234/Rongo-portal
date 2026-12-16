@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
-from .forms import RegistrationForm, EmailLoginForm
+from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
 
 User = get_user_model()
@@ -48,7 +48,7 @@ def verify_email(request, uidb64, token):
 
 class PortalLoginView(LoginView):
     template_name = "accounts/login.html"
-    authentication_form = EmailLoginForm
+    authentication_form = RegistrationLoginForm
 
     def form_valid(self, form):
         if not form.get_user().email_verified:
