@@ -66,3 +66,20 @@ class PortalPasswordResetView(PasswordResetView):
 class PortalPasswordResetConfirmView(PasswordResetConfirmView):
     template_name = "accounts/password_reset_confirm.html"
     success_url = "/accounts/password-reset/complete/"
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
+@login_required
+def exam_card(request): return render(request, 'accounts/pages/exam_card.html')
+@login_required
+def pay_fee(request): return render(request, 'accounts/pages/pay_fee.html')
+@login_required
+def timetable(request): return render(request, 'accounts/pages/timetable.html')
+@login_required
+def evaluations(request): return render(request, 'accounts/pages/evaluations.html')
+@login_required
+def gown(request): return render(request, 'accounts/pages/gown.html')
+@login_required
+def rules(request): return render(request, 'accounts/pages/rules.html')
+@login_required
+def settings_page(request): return render(request, 'accounts/pages/settings_page.html')
