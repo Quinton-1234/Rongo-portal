@@ -43,7 +43,7 @@ class User(AbstractUser):
 
     objects = PortalUserManager()
     USERNAME_FIELD = "registration_number"
-    REQUIRED_FIELDS = ["email"]
+    REQUIRED_FIELDS = []
 
     def __str__(self):
         return self.registration_number

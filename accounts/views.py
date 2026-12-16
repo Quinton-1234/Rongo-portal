@@ -51,9 +51,6 @@ class PortalLoginView(LoginView):
     authentication_form = RegistrationLoginForm
 
     def form_valid(self, form):
-        if not form.get_user().email_verified:
-            form.add_error(None, "Please verify your university email before signing in.")
-            return self.form_invalid(form)
         return super().form_valid(form)
 
 @login_required
