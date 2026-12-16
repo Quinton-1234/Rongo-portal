@@ -83,3 +83,8 @@ def gown(request): return render(request, 'accounts/pages/gown.html')
 def rules(request): return render(request, 'accounts/pages/rules.html')
 @login_required
 def settings_page(request): return render(request, 'accounts/pages/settings_page.html')
+
+from django.contrib.auth import logout as auth_logout
+def logout_view(request):
+    auth_logout(request)
+    return redirect("login")
