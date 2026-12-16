@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>Create your student account</h1><p class="help">Use your official @rongouniversity.ac.ke email address. Account activation requires email verification and any required university eligibility checks.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Submit registration</button></form>
+<p>Already registered? <a href="{% url 'login' %}">Sign in</a></p>{% endblock %}

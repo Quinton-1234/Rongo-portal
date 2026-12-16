@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Student dashboard</h1><p>Welcome, {{ request.user.first_name }} {{ request.user.last_name }}.</p>
+<p><strong>Institutional email:</strong> {{ request.user.email }}</p><p><strong>Registration number:</strong> {{ request.user.registration_number }}</p>
+<p><strong>Programme:</strong> {{ request.user.programme }}</p><p><strong>Year:</strong> {{ request.user.year_of_study }}</p>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>{% endblock %}

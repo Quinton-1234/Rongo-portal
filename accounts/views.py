@@ -1,0 +1,71 @@
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView, PasswordResetView, PasswordResetConfirmView
+from django.core.mail import send_mail
+from django.shortcuts import render, redirect
+from django.urls import reverse
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes, force_str
+from django.contrib.auth import get_user_model
+from .forms import RegistrationForm, EmailLoginForm
+from .tokens import email_verification_token
+
+User = get_user_model()
+
+def register(request):
+    if request.method == "POST":
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            token = email_verification_token.make_token(user)
+            verify_url = settings.SITE_URL + reverse("verify-email", kwargs={"uidb64": uid, "token": token})
+            send_mail(
+                "Verify your Rongo University portal account",
+                f"Use this link to verify your email address: {verify_url}\nThe link is single-use and expires when the token becomes invalid.",
+                settings.DEFAULT_FROM_EMAIL, [user.email], fail_silently=False,
+            )
+            return render(request, "accounts/registration_sent.html")
+    else:
+        form = RegistrationForm()
+    return render(request, "accounts/register.html", {"form": form})
+
+def verify_email(request, uidb64, token):
+    try:
+        uid = force_str(urlsafe_base64_decode(uidb64))
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        user = None
+    if user and email_verification_token.check_token(user, token):
+        user.email_verified = True
+        user.is_active = True
+        user.save(update_fields=["email_verified", "is_active"])
+        messages.success(request, "Email verified. You can now sign in.")
+        return redirect("login")
+    return render(request, "accounts/verification_invalid.html", status=400)
+
+class PortalLoginView(LoginView):
+    template_name = "accounts/login.html"
+    authentication_form = EmailLoginForm
+
+    def form_valid(self, form):
+        if not form.get_user().email_verified:
+            form.add_error(None, "Please verify your university email before signing in.")
+            return self.form_invalid(form)
+        return super().form_valid(form)
+
+@login_required
+def dashboard(request):
+    return render(request, "accounts/dashboard.html")
+
+class PortalPasswordResetView(PasswordResetView):
+    template_name = "accounts/password_reset.html"
+    email_template_name = "accounts/password_reset_email.txt"
+    subject_template_name = "accounts/password_reset_subject.txt"
+    success_url = "/accounts/password-reset/done/"
+
+class PortalPasswordResetConfirmView(PasswordResetConfirmView):
+    template_name = "accounts/password_reset_confirm.html"
+    success_url = "/accounts/password-reset/complete/"
