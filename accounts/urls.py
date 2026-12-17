@@ -28,4 +28,5 @@ urlpatterns = [
     path("fee-statement/", TemplateView.as_view(template_name="accounts/fee_statement.html"), name="fee_statement"),
     path("receipts/", TemplateView.as_view(template_name="accounts/receipts.html"), name="receipts"),
     path("transcript/", TemplateView.as_view(template_name="accounts/transcript.html"), name="transcript"),
+    path("services/", TemplateView.as_view(template_name="accounts/services_dashboard.html"), name="services_dashboard"),
 ]
