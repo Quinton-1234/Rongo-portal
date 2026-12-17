@@ -1,3 +1,6 @@
+
+<button onclick="window.print()" style="background:#2563eb;color:white;padding:10px 18px;border:none;border-radius:8px;font-weight:bold;">⬇ Download / Print Exam Card</button>
+
 {% extends "base.html" %}
 {% block content %}
 <h1>Exam Card</h1>
@@ -11,4 +14,5 @@
 <p><strong>Status:</strong> Cleared for exams</p>
 <br>
 <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
-{% endblock %}
+{% endblock %}<style>@media print{a,button{display:none !important}body{background:white !important}}</style>
+
