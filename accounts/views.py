@@ -86,5 +86,7 @@ def settings_page(request): return render(request, 'accounts/pages/settings_page
 
 from django.contrib.auth import logout as auth_logout
 def logout_view(request):
+    if request.method == 'POST' and not request.user.is_staff:
+        return redirect('dashboard')  # Only Admin can edit
     auth_logout(request)
     return redirect("login")
