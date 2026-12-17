@@ -1,6 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Transcript</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<h2>📜 Transcript - Provisional</h2>
+<p><b>Name:</b> Emmanuel Laiser | <b>Reg:</b> BIT/9700/26 | <b>Programme:</b> Bachelor of Information Technology</p>
+<h3>Year 1 Semester 1</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
+<tr><th>Code</th><th>Unit</th><th>Grade</th><th>Points</th></tr>
+<tr><td>BIT 1101</td><td>Introduction to Computing</td><td>A</td><td>12</td></tr>
+<tr><td>BIT 1102</td><td>Communication Skills</td><td>B+</td><td>11</td></tr>
+<tr><td>BIT 1103</td><td>Mathematics for IT</td><td>B</td><td>10</td></tr>
+<tr><td>BIT 1104</td><td>Computer Organisation</td><td>A-</td><td>11</td></tr>
+<tr><td>BIT 1105</td><td>Programming Fundamentals</td><td>A</td><td>12</td></tr>
+<tr><td>BIT 1106</td><td>Database Systems I</td><td>B+</td><td>11</td></tr>
+</table>
+<p><b>GPA:</b> 3.72 | <b>Classification:</b> Second Class Upper</p>
+<button onclick="window.print()">🖨️ Print Transcript</button>
+<a href="{% url 'dashboard' %}" style="margin-left:12px">Back to Dashboard</a>
 {% endblock %}

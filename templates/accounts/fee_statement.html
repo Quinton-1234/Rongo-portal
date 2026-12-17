@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Fee Statement</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<h2>🧾 Fee Statement</h2>
+<p><b>Name:</b> Emmanuel Laiser | <b>Reg:</b> BIT/9700/26 | <b>Programme:</b> BIT | <b>Year:</b> Year 1</p>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
+<tr><th>Semester</th><th>Expected (KES)</th><th>Paid (KES)</th><th>Balance (KES)</th></tr>
+<tr><td>Year 1 Semester 1</td><td>95,000</td><td>0</td><td>95,000</td></tr>
+<tr><td>Year 1 Semester 2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><b>TOTAL</b></td><td><b>95,000</b></td><td><b>0</b></td><td><b>95,000</b></td></tr>
+</table>
+<p style="color:#dc2626"><b>Outstanding Balance: KES 95,000</b></p>
+<a href="{% url 'pay_fee' %}" style="background:#16a34a;color:white;padding:10px 20px;border-radius:8px;text-decoration:none">💳 Pay Fee Now</a>
+<a href="{% url 'dashboard' %}" style="margin-left:12px">Back to Dashboard</a>
+<br><br><button onclick="window.print()">🖨️ Print Statement</button>
 {% endblock %}
