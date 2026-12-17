@@ -35,6 +35,10 @@ class User(AbstractUser):
     programme = models.CharField(max_length=180)
     year_of_study = models.CharField(max_length=30)
     email_verified = models.BooleanField(default=False)
+    date_of_birth = models.DateField(null=True, blank=True)
+    gender = models.CharField(max_length=20, blank=True, choices=[("Male","Male"),("Female","Female"),("Other","Other")])
+    campus = models.CharField(max_length=100, blank=True, default="Rongo University - Main Campus")
+    phone = models.CharField(max_length=30, blank=True)
     role = models.CharField(
         max_length=20,
         choices=[("student", "Student"), ("lecturer", "Lecturer"), ("admin", "Administrator")],
