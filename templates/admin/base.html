@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block extrahead %}
+{{ block.super }}
+<style>
+  /* Hide theme toggle - keep it simple, one theme only */
+  .theme-toggle, button.theme-toggle { display: none !important; }
+  /* Simple, readable admin on phone */
+  #header { background: #1a4d2e !important; }
+  #branding h1 a { color: white !important; }
+  .module h2, .module caption { background: #1a4d2e !important; }
+  body { font-size: 15px; }
+</style>
+{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Rongo Portal Admin</a></h1>
+{% endblock %}
