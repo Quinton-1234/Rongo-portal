@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Welcome, {{ user.first_name|default:user.username }}</h2>
-<p><b>Registration:</b> {{ user.profile.registration_number|default:"BIT/9700/26" }} | <b>Programme:</b> {{ user.profile.programme|default:"BIT" }} | <b>Year:</b> {{ user.profile.year_of_study|default:"Year 1" }}</p>
+<p><b>Registration:</b> {{ user.profile.registration_number|default:'Not Set - Update in Settings' }} | <b>Programme:</b> {{ user.profile.programme|default:"BIT" }} | <b>Year:</b> {{ user.profile.year_of_study|default:"Year 1" }}</p>
 <h3>🎓 ACADEMIC</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
 <a href="{% url 'course_registration' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📚 Course Registration</b></a>
