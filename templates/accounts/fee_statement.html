@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>🧾 Fee Statement</h2>
-<p><b>Name:</b> Emmanuel Laiser | <b>Reg:</b> BIT/9700/26 | <b>Programme:</b> BIT | <b>Year:</b> Year 1</p>
+<p><b>Name:</b> {{ user.first_name|default:user.username }} {{ user.last_name|default:'' }} | <b>Reg:</b> {{ user.profile.registration_number|default:'BIT/9700/26' }} | <b>Programme:</b> BIT | <b>Year:</b> Year 1</p>
 <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
 <tr><th>Semester</th><th>Expected (KES)</th><th>Paid (KES)</th><th>Balance (KES)</th></tr>
 <tr><td>Year 1 Semester 1</td><td>95,000</td><td>0</td><td>95,000</td></tr>
