@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from django.contrib.auth.views import LogoutView, PasswordResetDoneView, PasswordResetCompleteView
 from . import views
 
@@ -18,4 +19,13 @@ urlpatterns = [
     path('gown/', views.gown, name='gown'),
     path('rules/', views.rules, name='rules'),
     path('settings/', views.settings_page, name='settings_page'),
+    path("course-registration/", TemplateView.as_view(template_name="accounts/course_registration.html"), name="course_registration"),
+    path("academic-requisition/", TemplateView.as_view(template_name="accounts/academic_requisition.html"), name="academic_requisition"),
+    path("clearance-request/", TemplateView.as_view(template_name="accounts/clearance_request.html"), name="clearance_request"),
+    path("supervisor-nomination/", TemplateView.as_view(template_name="accounts/supervisor_nomination.html"), name="supervisor_nomination"),
+    path("supervisor-profile/", TemplateView.as_view(template_name="accounts/supervisor_profile.html"), name="supervisor_profile"),
+    path("thesis-dashboard/", TemplateView.as_view(template_name="accounts/thesis_dashboard.html"), name="thesis_dashboard"),
+    path("fee-statement/", TemplateView.as_view(template_name="accounts/fee_statement.html"), name="fee_statement"),
+    path("receipts/", TemplateView.as_view(template_name="accounts/receipts.html"), name="receipts"),
+    path("transcript/", TemplateView.as_view(template_name="accounts/transcript.html"), name="transcript"),
 ]

@@ -1,17 +1,37 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Welcome, {{ user.first_name }} {{ user.last_name }}.</h1>
-<p><strong>Registration number:</strong> {{ user.registration_number }}</p>
-<p><strong>Programme:</strong> {{ user.programme }} | <strong>Year:</strong> {{ user.year_of_study }}</p>
-<hr>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
-<a href="{% url 'exam_card' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🎓</div><strong>Exam Card</strong><br><small>View & download your exam card</small></a>
-<a href="{% url 'pay_fee' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">💳</div><strong>Pay Fee</strong><br><small>Pay fees & check balance</small></a>
-<a href="{% url 'timetable' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🗓️</div><strong>Timetable</strong><br><small>Class & exam timetable</small></a>
-<a href="{% url 'evaluations' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">⭐</div><strong>Course Evaluations</strong><br><small>Evaluate your courses</small></a>
-<a href="{% url 'gown' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">👨‍🎓</div><strong>Access Gown</strong><br><small>Apply for graduation gown</small></a>
-<a href="{% url 'rules' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">📜</div><strong>School Rules & Regulations</strong><br><small>Read university rules</small></a>
-<a href="{% url 'settings_page' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">⚙️</div><strong>Settings</strong><br><small>Password & profile</small></a>
-<a href="{% url 'logout' %}" style="border:1px solid #ddd;border-radius:12px;padding:18px;text-decoration:none;color:#111;"><div style="font-size:28px;">🚪</div><strong>Log Out</strong><br><small>Sign out safely</small></a>
+<h2>Welcome, {{ user.first_name|default:user.username }}</h2>
+<p><b>Registration:</b> {{ user.profile.registration_number|default:"BIT/9700/26" }} | <b>Programme:</b> {{ user.profile.programme|default:"BIT" }} | <b>Year:</b> {{ user.profile.year_of_study|default:"Year 1" }}</p>
+<h3>🎓 ACADEMIC</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+<a href="{% url 'course_registration' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📚 Course Registration</b></a>
+<a href="{% url 'timetable' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🗓️ Timetable</b></a>
+<a href="{% url 'academic_requisition' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📝 Academic Requisition</b></a>
+<a href="{% url 'evaluations' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>⭐ Course Evaluations</b></a>
+<a href="{% url 'gown' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🎓 Gown & Graduation Request</b></a>
+<a href="{% url 'clearance_request' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>✅ Clearance Request</b></a>
+</div>
+<h3>📖 THESIS</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+<a href="{% url 'supervisor_nomination' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>👨‍🏫 Supervisor Nomination</b></a>
+<a href="{% url 'supervisor_profile' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>👤 Supervisor Profile</b></a>
+<a href="{% url 'thesis_dashboard' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📖 Thesis Dashboard</b></a>
+</div>
+<h3>💰 FINANCIAL</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+<a href="{% url 'pay-fee' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>💳 Pay Fee</b></a>
+<a href="{% url 'fee_statement' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🧾 Fee Statement</b></a>
+<a href="{% url 'receipts' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🧾 Receipts</b></a>
+</div>
+<h3>📝 EXAMINATION</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+<a href="{% url 'exam-card' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🪪 Exam Card</b></a>
+<a href="{% url 'transcript' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📜 Transcript</b></a>
+</div>
+<h3>⚙️ ACCOUNT</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+<a href="{% url 'settings_page' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>⚙️ Settings</b></a>
+<a href="{% url 'rules' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📜 Rules</b></a>
+<a href="{% url 'logout' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🚪 Log Out</b></a>
 </div>
 {% endblock %}
