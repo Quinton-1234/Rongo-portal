@@ -69,8 +69,6 @@ class PortalPasswordResetConfirmView(PasswordResetConfirmView):
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-@login_required
-
 def has_paid_semester_fee(user):
     return bool(getattr(user, 'fee_cleared', False))
 
