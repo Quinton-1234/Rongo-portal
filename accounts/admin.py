@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User
+from django.utils import timezone
+from .models import User, ExamCardRequest
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -22,3 +23,20 @@ class UserAdmin(BaseUserAdmin):
     add_fieldsets = (
         (None, {"fields": ("registration_number", "password1", "password2", "first_name", "last_name", "email", "date_of_birth", "gender", "phone", "campus", "programme", "year_of_study")}),
     )
+
+
+@admin.register(ExamCardRequest)
+class ExamCardRequestAdmin(admin.ModelAdmin):
+    list_display = ("student", "status", "requested_at", "reviewed_by")
+    list_filter = ("status",)
+    actions = ["approve_requests", "reject_requests"]
+    def approve_requests(self, request, queryset):
+        queryset.update(status="approved", reviewed_at=timezone.now(), reviewed_by=request.user)
+        for r in queryset:
+            u = r.student
+            if hasattr(u, "fee_cleared"):
+                u.fee_cleared = True
+                u.save()
+    approve_requests.short_description = "Approve selected requests - Allow Exam Card download"
+    def reject_requests(self, request, queryset):
+        queryset.update(status="rejected", reviewed_at=timezone.now(), reviewed_by=request.user)
