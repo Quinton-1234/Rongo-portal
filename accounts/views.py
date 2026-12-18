@@ -74,6 +74,7 @@ from django.shortcuts import render
 def has_paid_semester_fee(user):
     return bool(getattr(user, 'fee_cleared', False))
 
+@login_required
 def exam_card(request): return render(request, "accounts/pages/exam_card.html", {"can_download": has_paid_semester_fee(request.user)})
 @login_required
 def pay_fee(request): return render(request, 'accounts/pages/pay_fee.html')
