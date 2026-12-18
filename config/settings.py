@@ -42,12 +42,11 @@ ASGI_APPLICATION = "config.asgi.application"
 # SQLite is the default for Android/Termux development.
 # Set DB_ENGINE=mysql on a suitable server when migrating to MySQL.
 if os.getenv("DB_ENGINE", "sqlite").lower() == "mysql":
-    DATABASES = {
-    'default': dj_database_url.config(
-        default='sqlite:///db.sqlite3',
-        conn_max_age=600,
-    )
-}
+    _db_url = os.environ.get('DATABASE_URL', '').strip()
+if _db_url:
+    DATABASES = {'default': dj_database_url.parse(_db_url, conn_max_age=600)}
+else:
+    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
 
 AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
