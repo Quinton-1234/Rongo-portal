@@ -40,6 +40,7 @@ class User(AbstractUser):
     campus = models.CharField(max_length=100, blank=True, default="Rongo University - Main Campus")
     phone = models.CharField(max_length=30, blank=True)
     profile_picture = models.FileField(upload_to="profile_pics/", null=True, blank=True)
+    fee_cleared = models.BooleanField(default=False)
     role = models.CharField(
         max_length=20,
         choices=[("student", "Student"), ("lecturer", "Lecturer"), ("admin", "Administrator")],
