@@ -27,7 +27,7 @@ def register(request):
                 f"Use this link to verify your email address: {verify_url}\nThe link is single-use and expires when the token becomes invalid.",
                 settings.DEFAULT_FROM_EMAIL, [user.email], fail_silently=False,
             )
-            return render(request, "accounts/registration_sent.html")
+            return redirect("login")
     else:
         form = RegistrationForm()
     return render(request, "accounts/register.html", {"form": form})
