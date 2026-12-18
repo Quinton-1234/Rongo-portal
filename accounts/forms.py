@@ -20,7 +20,7 @@ class RegistrationForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ("first_name", "last_name", "registration_number",
+        fields = ("first_name", "last_name", "email", "registration_number", "date_of_birth", "gender", "phone",
                   "programme", "year_of_study", "password1", "password2")
 
 
