@@ -72,31 +72,11 @@ from django.shortcuts import render
 @login_required
 
 def has_paid_semester_fee(user):
-    """True only if student has a successful payment for current semester."""
-    try:
-        from django.db.models import Q
-        # Try Payment model, then FeePayment model
-        for model_name in ["Payment", "FeePayment", "Fee"]:
-            try:
-                import accounts.models as m
-                Model = getattr(m, model_name, None)
-                if Model is None:
-                    continue
-                # build filter that works with most field names
-                qs = Model.objects.filter(user=user) if hasattr(Model, "user") else Model.objects.filter(student=user) if hasattr(Model, "student") else Model.objects.none()
-                if not qs.exists():
-                    continue
-                # paid = status in paid/completed/verified OR is_paid True OR balance 0
-                paid = qs.filter(Q(status__iexact="paid") | Q(status__iexact="completed") | Q(status__iexact="verified") | Q(status__iexact="success") | Q(is_paid=True))
-                if paid.exists():
-                    return True
-            except Exception:
-                continue
-        return False
+    return bool(getattr(user, 'fee_cleared', False))
     except Exception:
         return False
 
-def exam_card(request): return render(request, 'accounts/pages/exam_card.html')
+def exam_card(request): return render(request, "accounts/pages/exam_card.html", {"can_download": has_paid_semester_fee(request.user)})
 @login_required
 def pay_fee(request): return render(request, 'accounts/pages/pay_fee.html')
 @login_required
