@@ -1,19 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>📚 Course Registration - Semester 1, Year 1</h2>
-<p><b>Name:</b> {{ user.first_name|default:"Emmanuel Laiser" }} | <b>Reg:</b> Not Set | <b>Programme:</b> BIT</p>
-<form onsubmit="alert('Registration submitted!');return false;">
-<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
-<tr><th>Select</th><th>Code</th><th>Unit Name</th><th>Credit Hours</th></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1101</td><td>Introduction to Computing</td><td>3</td></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1102</td><td>Communication Skills</td><td>3</td></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1103</td><td>Mathematics for IT</td><td>3</td></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1104</td><td>Computer Organisation</td><td>3</td></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1105</td><td>Programming Fundamentals</td><td>3</td></tr>
-<tr><td><input type="checkbox" checked></td><td>BIT 1106</td><td>Database Systems I</td><td>3</td></tr>
-</table>
-<p><b>Total Units:</b> 6 | <b>Total Credit Hours:</b> 18</p>
-<button type="submit" style="background:#16a34a;color:white;padding:10px 20px;border:none;border-radius:8px;font-size:16px">✅ Submit Registration</button>
-<a href="{% url 'dashboard' %}" style="margin-left:12px">Back to Dashboard</a>
-</form>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<h2>Course Registration - Semester 1, Year 1</h2>
+<p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }} | <strong>Reg No:</strong> {{ user.registration_number }}<br><strong>Programme:</strong> {{ user.programme }}</p>
+<table style="border-collapse:collapse;width:100%;"><tr><th style="border:1px solid #111;padding:8px;text-align:left;">Unit Code</th><th style="border:1px solid #111;padding:8px;text-align:left;">Unit Title</th><th style="border:1px solid #111;padding:8px;text-align:left;">Lecturer</th><th style="border:1px solid #111;padding:8px;text-align:left;">Credit Hours</th><th style="border:1px solid #111;padding:8px;text-align:left;">Status</th></tr><tr><td style="border:1px solid #111;padding:8px;">MIC 111</td><td style="border:1px solid #111;padding:8px;">HIV/AIDS and the Society</td><td style="border:1px solid #111;padding:8px;">Dr. Sibour</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">INS 111</td><td style="border:1px solid #111;padding:8px;">Introduction to Information Technology</td><td style="border:1px solid #111;padding:8px;">Mr. Abel Mulongo</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">BIT 111</td><td style="border:1px solid #111;padding:8px;">Fundamentals of Programming</td><td style="border:1px solid #111;padding:8px;">Towett Limo</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">BIT 112</td><td style="border:1px solid #111;padding:8px;">Operating Systems I</td><td style="border:1px solid #111;padding:8px;">Roy Obiero</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">BIT 113</td><td style="border:1px solid #111;padding:8px;">Mathematics for Information Technology</td><td style="border:1px solid #111;padding:8px;">Dr. Joseph Kunyoria</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">BIT 114</td><td style="border:1px solid #111;padding:8px;">ICT and Sustainable Development</td><td style="border:1px solid #111;padding:8px;">Abel Mulongo</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr><tr><td style="border:1px solid #111;padding:8px;">BIT 115</td><td style="border:1px solid #111;padding:8px;">Fundamentals of Physics</td><td style="border:1px solid #111;padding:8px;">Dr. Hezekiah</td><td style="border:1px solid #111;padding:8px;">3</td><td style="border:1px solid #111;padding:8px;color:green;font-weight:600;">Registered</td></tr></table><p><strong>Total Units: 7 | Total Credit Hours: 21</strong></p>
 {% endblock %}
