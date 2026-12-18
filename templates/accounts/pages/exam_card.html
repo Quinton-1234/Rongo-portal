@@ -17,6 +17,7 @@ table.sign-tbl td { border:none; text-align:center; font-size:12px; padding:16px
 </style>
 <a class="no-print" href="{% url 'dashboard' %}">Back to Dashboard</a>
 <h1 class="no-print">Exam Card</h1>
+{% if can_download %}
 <div class="card" id="card">
 <div class="card-head"><h2>RONGO UNIVERSITY</h2><p>EXAMINATION CARD &nbsp;|&nbsp; Semester 1, 2025/2026 &nbsp;|&nbsp; Status: Cleared</p></div>
 <table class="info-tbl"><tr>
@@ -40,4 +41,12 @@ table.sign-tbl td { border:none; text-align:center; font-size:12px; padding:16px
 <br>
 <button type="button" class="no-print" onclick="printCard()" style="background:#2563eb;color:white;padding:10px 18px;border:none;border-radius:999px;font-weight:600;">Print / Download Exam Card</button>
 <script>function printCard(){var c=document.getElementById("card").outerHTML;var css=document.getElementById("card-style").innerHTML;var w=window.open("","_blank");w.document.write("<html><head><title>Exam Card</title><style>"+css+"body{margin:0;font-family:Arial,sans-serif;}</style></head><body>"+c+"</body></html>");w.document.close();w.focus();setTimeout(function(){w.print();},500);}</script>
+{% else %}
+<div style="max-width:720px;background:#fef2f2;border:2px solid #ef4444;border-radius:14px;padding:24px;text-align:center;">
+<h2 style="color:#b91c1c;margin:0;">Exam Card Blocked</h2>
+<p style="font-size:15px;">You have not cleared your Semester Fee for this semester.</p>
+<p>Pay your semester fee to unlock and download your Exam Card.</p>
+<a href="/pay-fee/" style="display:inline-block;background:#16a34a;color:white;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;">Pay Semester Fee</a>
+</div>
+{% endif %}
 {% endblock %}

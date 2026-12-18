@@ -1,0 +1,16 @@
+import pathlib
+p = pathlib.Path("accounts/forms.py")
+t = p.read_text()
+t = t.replace('"first_name", "last_name", "registration_number", "programme", "year_of_study", "password1", "password2"', '"first_name", "last_name", "email", "registration_number", "date_of_birth", "gender", "phone", "programme", "year_of_study", "password1", "password2"')
+t = t.replace("user.email = self.cleaned_data[\"registration_number\"].strip().lower().replace(\"/\", \"-\") + \"@noemail.local\"", "user.email = (self.cleaned_data.get(\"email\") or \"\").strip().lower() or self.cleaned_data[\"registration_number\"].strip().lower().replace(\"/\", \"-\") + \"@noemail.local\"")
+p.write_text(t)
+print("FORMS FIXED")
+a = pathlib.Path("accounts/admin.py")
+u = a.read_text()
+u = u.replace('"registration_number", "password1", "password2", "first_name", "last_name", "email", "programme", "year_of_study"', '"registration_number", "password1", "password2", "first_name", "last_name", "email", "date_of_birth", "gender", "phone", "campus", "programme", "year_of_study"')
+a.write_text(u)
+print("ADMIN FIXED")
+import py_compile
+py_compile.compile(str(p), doraise=True)
+py_compile.compile(str(a), doraise=True)
+print("PYTHON OK")
