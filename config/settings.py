@@ -84,3 +84,4 @@ if not DEBUG:
     X_FRAME_OPTIONS = "DENY"
 
 STORAGES = {'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'}}
+AUTH_USER_MODEL = 'accounts.User'
