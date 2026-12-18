@@ -73,9 +73,18 @@ def has_paid_semester_fee(user):
     return bool(getattr(user, 'fee_cleared', False))
 
 @login_required
-def exam_card(request): return render(request, "accounts/pages/exam_card.html", {"can_download": has_paid_semester_fee(request.user)})
+def exam_card(request):
+    approved = ExamCardRequest.objects.filter(student=request.user, status="approved").exists()
+    pending = ExamCardRequest.objects.filter(student=request.user, status="pending").exists()
+    can_download = approved or has_paid_semester_fee(request.user)
+    return render(request, "accounts/pages/exam_card.html", {"can_download": can_download, "exam_pending": pending, "exam_approved": approved})
+
 @login_required
-def pay_fee(request): return render(request, 'accounts/pages/pay_fee.html')
+def request_exam_card(request):
+        ExamCardRequest.objects.get_or_create(student=request.user, status="pending")
+        return redirect("exam_card")
+@login_required
+def pay_fee(request): return render(request, "accounts/pages/pay_fee.html")
 @login_required
 def timetable(request): return render(request, 'accounts/pages/timetable.html')
 @login_required
