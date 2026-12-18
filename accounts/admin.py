@@ -20,5 +20,5 @@ class UserAdmin(BaseUserAdmin):
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
     )
     add_fieldsets = (
-        (None, {"fields": ("registration_number", "password1", "password2", "first_name", "last_name", "email", "programme", "year_of_study")}),
+        (None, {"fields": ("registration_number", "password1", "password2", "first_name", "last_name", "email", "date_of_birth", "gender", "phone", "campus", "programme", "year_of_study")}),
     )

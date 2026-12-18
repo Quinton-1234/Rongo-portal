@@ -30,7 +30,7 @@ class RegistrationForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.username = None
-        user.email = self.cleaned_data["registration_number"].strip().lower().replace("/", "-") + "@noemail.local"
+        user.email = (self.cleaned_data.get("email") or "").strip().lower() or self.cleaned_data["registration_number"].strip().lower().replace("/", "-") + "@noemail.local"
         user.is_active = True
         user.email_verified = True
         user.role = "student"
