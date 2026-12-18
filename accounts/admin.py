@@ -15,7 +15,7 @@ class UserAdmin(BaseUserAdmin):
     ordering = ("registration_number",)
     fieldsets = (
         (None, {"fields": ("registration_number", "password")}),
-        ("Personal Info", {"fields": ("first_name", "last_name", "email", "date_of_birth", "gender", "campus", "phone")}),
+        ("Personal Info", {"fields": ("first_name", "last_name", "email", "date_of_birth", "gender", "campus", "phone", "profile_picture")}),
         ("Academic", {"fields": ("programme", "year_of_study", "role", "email_verified")}),
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
     )
