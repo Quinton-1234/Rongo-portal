@@ -6,13 +6,13 @@
 <table cellpadding="8" style="width:100%">
 <tr><td><b>Full Name:</b></td><td>{{ user.first_name|default:user.username }} {{ user.last_name|default:'' }}</td></tr>
 <tr><td><b>Registration Number:</b></td><td>{{ user.registration_number }}</td></tr>
-<tr><td><b>Date of Birth:</b></td><td>{{ user.profile.date_of_birth|default:"Not Set" }}</td></tr>
-<tr><td><b>Gender:</b></td><td>{{ user.profile.gender|default:"Not Set" }}</td></tr>
-<tr><td><b>Campus:</b></td><td>{{ user.profile.campus|default:"Rongo University - Main Campus" }}</td></tr>
-<tr><td><b>Programme:</b></td><td>{{ user.profile.programme|default:"BIT" }}</td></tr>
-<tr><td><b>Year of Study:</b></td><td>{{ user.profile.year_of_study|default:"Year 1" }}</td></tr>
+<tr><td><b>Date of Birth:</b></td><td>{{ user.date_of_birth|default:"Not Set" }}</td></tr>
+<tr><td><b>Gender:</b></td><td>{{ user.gender|default:"Not Set" }}</td></tr>
+<tr><td><b>Campus:</b></td><td>{{ user.campus|default:"Rongo University - Main Campus" }}</td></tr>
+<tr><td><b>Programme:</b></td><td>{{ user.programme|default:"BIT" }}</td></tr>
+<tr><td><b>Year of Study:</b></td><td>{{ user.year_of_study|default:"Year 1" }}</td></tr>
 <tr><td><b>Email:</b></td><td>{{ user.email|default:"Not Set" }}</td></tr>
-<tr><td><b>Phone:</b></td><td>{{ user.profile.phone|default:"Not Set" }}</td></tr>
+<tr><td><b>Phone:</b></td><td>{{ user.phone|default:"Not Set" }}</td></tr>
 </table>
 </div>
 <br>
