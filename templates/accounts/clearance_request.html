@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Clearance Request</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<form method="post">{% csrf_token %}
+  <label>Reason</label>
+  <select name="reason"><option>Graduation</option><option>Transfer</option><option>Deferral</option><option>Other</option></select><br>
+  <label>Department</label><input name="department" placeholder="e.g. Library / Finance"><br>
+  <label>Notes</label><textarea name="notes"></textarea><br>
+  <button type="submit">Submit Clearance Request</button>
+</form>
+<h3>My Requests</h3>
+{% for r in my_requests %}
+<p>{{ r.reason }} - {{ r.department }} - <b>{{ r.status }}</b> - {{ r.requested_at|date:"d M Y" }}</p>
+{% empty %}<p>No requests yet.</p>{% endfor %}
 {% endblock %}

@@ -82,3 +82,16 @@ class Unit(models.Model):
         ordering = ["code"]
     def __str__(self):
         return f"{self.code} - {self.title}"
+
+
+class ClearanceRequest(models.Model):
+    STATUS_CHOICES = [("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")]
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="clearance_requests")
+    reason = models.CharField(max_length=100, default="Graduation")
+    department = models.CharField(max_length=100, blank=True)
+    notes = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    requested_at = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="reviewed_clearances")
+    def __str__(self):
+        return f"{self.student} - {self.status}"

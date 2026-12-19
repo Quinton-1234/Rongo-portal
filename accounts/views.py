@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit
+from .models import ExamCardRequest, Unit, ClearanceRequest
 
 User = get_user_model()
 
@@ -118,3 +118,17 @@ def edit_profile(request):
     else:
         form = ProfileUpdateForm(instance=request.user)
     return render(request, "accounts/pages/edit_profile.html", {"form": form})
+
+
+@login_required
+def clearance_request(request):
+    if request.method == "POST":
+        ClearanceRequest.objects.create(
+            student=request.user,
+            reason=request.POST.get("reason", "Graduation"),
+            department=request.POST.get("department", ""),
+            notes=request.POST.get("notes", ""),
+        )
+        return redirect("clearance_request")
+    my_requests = ClearanceRequest.objects.filter(student=request.user).order_by("-requested_at")
+    return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})

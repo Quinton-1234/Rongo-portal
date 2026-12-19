@@ -22,7 +22,7 @@ urlpatterns = [
     path('settings/', views.settings_page, name='settings_page'),
     path("course-registration/", TemplateView.as_view(template_name="accounts/course_registration.html"), name="course_registration"),
     path("academic-requisition/", TemplateView.as_view(template_name="accounts/academic_requisition.html"), name="academic_requisition"),
-    path("clearance-request/", TemplateView.as_view(template_name="accounts/clearance_request.html"), name="clearance_request"),
+    path("clearance-request/", views.clearance_request, name="clearance_request"),
     path("supervisor-nomination/", TemplateView.as_view(template_name="accounts/supervisor_nomination.html"), name="supervisor_nomination"),
     path("supervisor-profile/", TemplateView.as_view(template_name="accounts/supervisor_profile.html"), name="supervisor_profile"),
     path("thesis-dashboard/", TemplateView.as_view(template_name="accounts/thesis_dashboard.html"), name="thesis_dashboard"),
