@@ -232,3 +232,14 @@ def bulk_approve(request):
         'requisitions': AcademicRequisition.objects.filter(status='pending'),
         'nominations': SupervisorNomination.objects.filter(status='pending'),
     })
+
+def landing(request):
+    return render(request, 'accounts/landing.html')
+def student_portal(request):
+    if request.user.is_authenticated and not request.user.is_staff:
+        return redirect('dashboard')
+    return redirect('login')
+def admin_portal(request):
+    if request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser):
+        return redirect('admin_dashboard')
+    return redirect('admin_login')
