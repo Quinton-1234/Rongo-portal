@@ -17,7 +17,7 @@ table.sign-tbl td { border:none; text-align:center; font-size:12px; padding:16px
 </style>
 {% if can_download %}
 <p style="color:#045309;font-weight:700;">✅ Approved. Your Exam Card is ready.</p>
-<button type="button" onclick="window.print()" style="display:inline-block;background:#16a34a;color:white;padding:12px 22px;border:none;border-radius:999px;font-weight:700;">Download / Print Exam Card</button>
+<button type="button" id="printExamBtn" style="display:inline-block;background:#16a34a;color:white;padding:12px 22px;border:none;border-radius:999px;font-weight:700;">Download / Print Exam Card</button>
 {% elif exam_pending %}
 <p style="color:#b45309;font-weight:700;">⏳ Request sent. Waiting for Admin approval.</p>
 {% else %}
@@ -27,4 +27,5 @@ table.sign-tbl td { border:none; text-align:center; font-size:12px; padding:16px
 </form>
 {% endif %}
 </div>
+<script>document.getElementById("printExamBtn").addEventListener("click", function(){ window.print(); });</script>
 {% endblock %}
