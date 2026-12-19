@@ -30,13 +30,7 @@ td{border-top:1px solid #ddd;padding:8px 6px;vertical-align:top}
 </div>
 <table>
 <tr><th>#</th><th>Unit Code</th><th>Unit Title</th><th>Lecturer</th><th>Exam No</th><th>Signature</th></tr>
-<tr><td>1</td><td>MIC 111</td><td>HIV/AIDS and the Society</td><td>Dr. Sibour</td><td></td><td></td></tr>
-<tr><td>2</td><td>INS 111</td><td>Introduction to Information Technology</td><td>Mr. Abel Mulongo</td><td></td><td></td></tr>
-<tr><td>3</td><td>BIT 111</td><td>Fundamentals of Programming</td><td>Towett Limo</td><td></td><td></td></tr>
-<tr><td>4</td><td>BIT 112</td><td>Operating Systems I</td><td>Roy Obiero</td><td></td><td></td></tr>
-<tr><td>5</td><td>BIT 113</td><td>Mathematics for Information Technology</td><td>Dr. Joseph Kunyoria</td><td></td><td></td></tr>
-<tr><td>6</td><td>BIT 114</td><td>ICT and Sustainable Development</td><td>Abel Mulongo</td><td></td><td></td></tr>
-<tr><td>7</td><td>BIT 115</td><td>Fundamentals of Physics</td><td>Dr. Hezekiah</td><td></td><td></td></tr>
+{% for u in units %}<tr><td>{{ forloop.counter }}</td><td>{{ u.code }}</td><td>{{ u.title }}</td><td>{{ u.lecturer }}</td><td></td><td></td></tr>{% empty %}<tr><td colspan="6" style="text-align:center;color:#888">No units added yet for this programme / year. Admin needs to add them.</td></tr>{% endfor %}
 </table>
 <div class="signs"><div>Student Signature</div><div>HOD Signature</div><div>Registrar Signature</div></div>
 <p class="note">Carry this card + Student ID to every exam. No card, no exam.</p>

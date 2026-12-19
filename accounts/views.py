@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest
+from .models import ExamCardRequest, Unit
 
 User = get_user_model()
 
@@ -78,6 +78,7 @@ def exam_card(request):
     approved = ExamCardRequest.objects.filter(student=request.user, status="approved").exists()
     pending = ExamCardRequest.objects.filter(student=request.user, status="pending").exists()
     can_download = approved or has_paid_semester_fee(request.user)
+    units = Unit.objects.filter(programme=request.user.programme, year_of_study=request.user.year_of_study)
     return render(request, "accounts/pages/exam_card.html", {"can_download": can_download, "exam_pending": pending, "exam_approved": approved})
 
 @login_required

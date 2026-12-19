@@ -69,3 +69,16 @@ class ExamCardRequest(models.Model):
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="reviewed_exam_cards")
     def __str__(self):
         return f"{self.student} - {self.status}"
+
+
+class Unit(models.Model):
+    programme = models.CharField(max_length=180)
+    year_of_study = models.CharField(max_length=30)
+    semester = models.CharField(max_length=30, default="Semester 1")
+    code = models.CharField(max_length=20)
+    title = models.CharField(max_length=200)
+    lecturer = models.CharField(max_length=100, blank=True)
+    class Meta:
+        ordering = ["code"]
+    def __str__(self):
+        return f"{self.code} - {self.title}"

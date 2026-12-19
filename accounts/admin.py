@@ -40,3 +40,11 @@ class ExamCardRequestAdmin(admin.ModelAdmin):
     approve_requests.short_description = "Approve selected requests - Allow Exam Card download"
     def reject_requests(self, request, queryset):
         queryset.update(status="rejected", reviewed_at=timezone.now(), reviewed_by=request.user)
+
+from .models import Unit
+
+@admin.register(Unit)
+class UnitAdmin(admin.ModelAdmin):
+    list_display = ("code", "title", "programme", "year_of_study", "semester", "lecturer")
+    list_filter = ("programme", "year_of_study", "semester")
+    search_fields = ("code", "title", "lecturer")
