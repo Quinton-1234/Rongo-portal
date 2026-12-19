@@ -45,3 +45,9 @@ class RegistrationLoginForm(AuthenticationForm):
 
 class EmailLoginForm(RegistrationLoginForm):
     pass
+
+
+class ProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["first_name", "profile_picture", "last_name", "profile_picture", "phone", "date_of_birth", "gender", "campus"]

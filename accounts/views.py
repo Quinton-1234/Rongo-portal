@@ -106,3 +106,15 @@ def logout_view(request):
         return redirect('dashboard')  # Only Admin can edit
     auth_logout(request)
     return redirect("login")
+
+
+@login_required
+def edit_profile(request):
+    if request.method == "POST":
+        form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect("dashboard")
+    else:
+        form = ProfileUpdateForm(instance=request.user)
+    return render(request, "accounts/pages/edit_profile.html", {"form": form})
