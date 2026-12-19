@@ -13,6 +13,7 @@ urlpatterns = [
     path("reset/<uidb64>/<token>/", views.PortalPasswordResetConfirmView.as_view(), name="password_reset_confirm"),
     path("password-reset/complete/", PasswordResetCompleteView.as_view(template_name="accounts/password_reset_complete.html"), name="password_reset_complete"),
     path('exam-card/', views.exam_card, name='exam_card'),
+    path("request-exam-card/", views.request_exam_card, name="request_exam_card"),
     path('pay-fee/', views.pay_fee, name='pay_fee'),
     path('timetable/', views.timetable, name='timetable'),
     path('evaluations/', views.evaluations, name='evaluations'),
