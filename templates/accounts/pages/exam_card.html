@@ -17,6 +17,7 @@ td{border-top:1px solid #ddd;padding:8px 6px;vertical-align:top}
 .note{text-align:center;color:#666;font-size:12px;margin-top:16px}
 @media print{body *{visibility:hidden}.card,.card *{visibility:visible}.card{position:absolute;left:0;top:0;width:100%}}
 </style>
+{% if can_download %}
 <div class="card">
 <h2>RONGO UNIVERSITY</h2>
 <p class="sub">EXAMINATION CARD | Semester 1, 2025/2026 | Status: Cleared</p>
@@ -40,7 +41,6 @@ td{border-top:1px solid #ddd;padding:8px 6px;vertical-align:top}
 <div class="signs"><div>Student Signature</div><div>HOD Signature</div><div>Registrar Signature</div></div>
 <p class="note">Carry this card + Student ID to every exam. No card, no exam.</p>
 </div>
-{% if can_download %}
 <div style="text-align:center;margin-top:16px"><button type="button" id="printExamBtn" style="background:#16a34a;color:#fff;padding:12px 22px;border:none;border-radius:999px;font-weight:700;">Download / Print Exam Card</button></div>
 <script>document.getElementById("printExamBtn").addEventListener("click", function(){ window.print(); });</script>
 {% elif exam_pending %}
