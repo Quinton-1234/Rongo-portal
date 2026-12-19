@@ -201,7 +201,7 @@ def admin_dashboard(request):
     q = request.GET.get('q','').strip()
     found = None
     if q:
-        found = User.objects.filter(username__icontains=q).first()
+        found = User.objects.filter(registration_number__icontains=q).first()
     ctx = {
         'total_students': User.objects.filter(is_staff=False).count(),
         'total_staff': User.objects.filter(is_staff=True).count(),
