@@ -24,7 +24,7 @@ td{border-top:1px solid #ddd;padding:8px 6px;vertical-align:top}
 <div class="info">
 {% if request.user.profile_picture %}<img class="photo" src="{{ request.user.profile_picture.url }}">{% else %}<div class="photo"></div>{% endif %}
 <div class="grid">
-<div><div class="lbl">Full Name</div><div class="val">{{ request.user.full_name }}</div><div class="lbl" style="margin-top:10px">Reg Number</div><div class="val">{{ request.user.registration_number }}</div></div>
+<div><div class="lbl">Full Name</div><div class="val">{{ request.user.first_name }} {{ request.user.last_name }}</div><div class="lbl" style="margin-top:10px">Reg Number</div><div class="val">{{ request.user.registration_number }}</div></div>
 <div><div class="lbl">Programme</div><div class="val">{{ request.user.programme }}</div><div class="lbl" style="margin-top:10px">Year / Semester</div><div class="val">{{ request.user.year_of_study }} | Semester 1</div></div>
 </div>
 </div>
