@@ -1,5 +1,25 @@
 {% extends "admin/index.html" %}
 {% block content %}
-<div style="background:#fff;padding:16px;border-radius:12px;margin-bottom:20px;border:2px solid #0a4d2e"><h2>Main Administration Modules</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><b>👥 Student Management</b><br><a href="/admin/accounts/user/?is_staff__exact=0">Manage Students →</a></div><div><b>👨‍🏫 Staff Management</b><br><a href="/admin/accounts/user/?is_staff__exact=1">Manage Staff →</a></div><div><b>📝 Academic Requisition</b><br><a href="/admin/accounts/academicrequisition/">Requisitions →</a></div><div><b>🎓 Supervisor Nomination</b><br><a href="/admin/accounts/supervisornomination/">Nominations →</a></div></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start">
+<!-- LEFT BOARD -->
+<div style="width:220px;min-width:220px;background:#0a4d2e;color:#fff;border-radius:12px;padding:16px">
+<h3 style="color:#fff;margin:0 0 12px">🟢 RONGO PORTAL</h3>
+<p style="font-size:12px;opacity:.8">Admin Dashboard</p>
+<hr style="border-color:#ffffff33">
+<a href="/admin/" style="display:block;color:#fff;padding:10px;border-radius:8px;background:#ffffff22;text-decoration:none;margin-bottom:6px">📊 Dashboard</a>
+<a href="/admin/accounts/user/?is_staff__exact=0" style="display:block;color:#fff;padding:10px;text-decoration:none">👥 Student Management</a>
+<a href="/admin/accounts/user/?is_staff__exact=1" style="display:block;color:#fff;padding:10px;text-decoration:none">👨‍🏫 Staff Management</a>
+<a href="/admin/accounts/academicrequisition/" style="display:block;color:#fff;padding:10px;text-decoration:none">📝 Academic Requisition</a>
+<a href="/admin/accounts/supervisornomination/" style="display:block;color:#fff;padding:10px;text-decoration:none">🎓 Supervisor Nomination</a>
+<a href="/admin/accounts/thesis/" style="display:block;color:#fff;padding:10px;text-decoration:none">📚 Thesis</a>
+<a href="/admin/accounts/payment/" style="display:block;color:#fff;padding:10px;text-decoration:none">💰 Payments</a>
+<a href="/admin/auth/group/" style="display:block;color:#fff;padding:10px;text-decoration:none">⚙️ Settings</a>
+<a href="/" style="display:block;color:#fff;padding:10px;text-decoration:none">🚪 Back to Portal</a>
+</div>
+<!-- MAIN BOARD -->
+<div style="flex:1">
+<div style="background:#fff;padding:16px;border-radius:12px;margin-bottom:16px;border:2px solid #0a4d2e"><h2 style="margin:0 0 12px">Main Administration Modules</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><b>👥 Student Management</b><br><a href="/admin/accounts/user/?is_staff__exact=0">Manage Students →</a></div><div><b>👨‍🏫 Staff Management</b><br><a href="/admin/accounts/user/?is_staff__exact=1">Manage Staff →</a></div><div><b>📝 Academic Requisition</b><br><a href="/admin/accounts/academicrequisition/">Requisitions →</a></div><div><b>🎓 Supervisor Nomination</b><br><a href="/admin/accounts/supervisornomination/">Nominations →</a></div></div></div>
 {{ block.super }}
+</div>
+</div>
 {% endblock %}
