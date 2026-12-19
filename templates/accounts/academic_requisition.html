@@ -1,6 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Academic Requisition</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<label>Type</label><select name="req_type"><option>Transcript</option><option>Recommendation Letter</option><option>Confirmation Letter</option><option>Other</option></select><br>
+<label>Details</label><textarea name="details"></textarea><br>
+<label>Attach supporting document</label><input type="file" name="attachment"><br>
+<button type="submit">Submit Requisition</button>
+</form>
+<h3>My Requests</h3>
+{% for r in my_requests %}
+<p>{{ r.req_type }} - <b>{{ r.status }}</b> - {{ r.requested_at|date:"d M Y" }}{% if r.admin_comment %}<br>Registry: {{ r.admin_comment }}{% endif %}</p>
+{% empty %}<p>No requests yet.</p>{% endfor %}
 {% endblock %}

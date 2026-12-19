@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit, ClearanceRequest
+from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition
 
 User = get_user_model()
 
@@ -123,12 +123,21 @@ def edit_profile(request):
 @login_required
 def clearance_request(request):
     if request.method == "POST":
-        ClearanceRequest.objects.create(
+        ClearanceRequest, AcademicRequisition.objects.create(
             student=request.user,
             reason=request.POST.get("reason", "Graduation"),
             department=request.POST.get("department", ""),
             notes=request.POST.get("notes", ""),
         )
         return redirect("clearance_request")
-    my_requests = ClearanceRequest.objects.filter(student=request.user).order_by("-requested_at")
+    my_requests = ClearanceRequest, AcademicRequisition.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})
+
+
+@login_required
+def academic_requisition(request):
+    if request.method == "POST":
+        AcademicRequisition.objects.create(student=request.user, req_type=request.POST.get("req_type", "Transcript"), details=request.POST.get("details", ""), attachment=request.FILES.get("attachment"))
+        return redirect("academic_requisition")
+    my_requests = AcademicRequisition.objects.filter(student=request.user).order_by("-requested_at")
+    return render(request, "accounts/academic_requisition.html", {"my_requests": my_requests})

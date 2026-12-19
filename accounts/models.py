@@ -95,3 +95,18 @@ class ClearanceRequest(models.Model):
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="reviewed_clearances")
     def __str__(self):
         return f"{self.student} - {self.status}"
+
+
+class AcademicRequisition(models.Model):
+    STATUS_CHOICES = [("pending", "Pending"), ("approved", "Approved"), ("rejected", "Rejected")]
+    TYPE_CHOICES = [("Transcript", "Transcript"), ("Recommendation Letter", "Recommendation Letter"), ("Confirmation Letter", "Confirmation Letter"), ("Other", "Other")]
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="requisitions")
+    req_type = models.CharField(max_length=50, choices=TYPE_CHOICES, default="Transcript")
+    details = models.TextField(blank=True)
+    attachment = models.FileField(upload_to="requisitions/", null=True, blank=True)
+    admin_comment = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    requested_at = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="reviewed_requisitions")
+    def __str__(self):
+        return f"{self.student} - {self.req_type} - {self.status}"
