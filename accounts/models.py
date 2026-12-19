@@ -169,5 +169,5 @@ class SupervisorProfile(models.Model):
     expertise = models.CharField(max_length=255, blank=True, help_text="e.g. AI, Education, Networks")
     office_hours = models.CharField(max_length=255, blank=True, help_text="e.g. Mon & Wed 10am-12pm")
     bio = models.TextField(blank=True)
-    photo = models.ImageField(upload_to="supervisors/", null=True, blank=True)
+    photo = models.FileField(upload_to="supervisors/", null=True, blank=True)
     def __str__(self): return self.name
