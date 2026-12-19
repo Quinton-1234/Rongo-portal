@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Supervisors</h2>
+{% for s in supervisors %}
+<p><a href="{% url 'supervisor_detail' s.pk %}">{{ s.name }}</a> - {{ s.department }} - {{ s.expertise }}</p>
+{% empty %}<p>No supervisors yet. Admin needs to add them.</p>{% endfor %}
+{% endblock %}

@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES
+from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile
 
 User = get_user_model()
 
@@ -123,14 +123,14 @@ def edit_profile(request):
 @login_required
 def clearance_request(request):
     if request.method == "POST":
-        ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES.objects.create(
+        ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile.objects.create(
             student=request.user,
             reason=request.POST.get("reason", "Graduation"),
             department=request.POST.get("department", ""),
             notes=request.POST.get("notes", ""),
         )
         return redirect("clearance_request")
-    my_requests = ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES.objects.filter(student=request.user).order_by("-requested_at")
+    my_requests = ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})
 
 
@@ -171,3 +171,15 @@ def thesis_dashboard(request):
         if request.POST.get("status"): st.status = request.POST.get("status")
         st.save(); return redirect("thesis_dashboard")
     return render(request, "accounts/thesis_dashboard.html", {"thesis": thesis})
+
+
+@login_required
+def supervisors(request):
+    return render(request, "accounts/supervisors.html", {"supervisors": SupervisorProfile.objects.all().order_by("name")})
+
+@login_required
+def supervisor_detail(request, pk):
+    sup = SupervisorProfile.objects.get(pk=pk)
+    # students supervised by this supervisor (by name match on Thesis)
+    students = Thesis.objects.filter(supervisor__icontains=sup.name)
+    return render(request, "accounts/supervisor_detail.html", {"sup": sup, "students": students})

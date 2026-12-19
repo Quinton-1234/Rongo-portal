@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ sup.name }}</h2>
+<p><b>Department:</b> {{ sup.department }}</p>
+<p><b>Email:</b> {{ sup.email }}</p>
+<p><b>Phone:</b> {{ sup.phone }}</p>
+<p><b>Expertise:</b> {{ sup.expertise }}</p>
+<p><b>Office Hours:</b> {{ sup.office_hours }}</p>
+<p>{{ sup.bio }}</p>
+<h3>Students Supervised: {{ students.count }}</h3>
+{% for th in students %}<p>{{ th.student }} - {{ th.title }} - {{ th.progress }}%</p>{% empty %}<p>No students linked yet.</p>{% endfor %}
+{% endblock %}

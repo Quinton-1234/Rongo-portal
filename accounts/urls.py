@@ -27,6 +27,8 @@ urlpatterns = [
     path("supervisor-profile/", TemplateView.as_view(template_name="accounts/supervisor_profile.html"), name="supervisor_profile"),
     path("thesis-dashboard/", views.thesis_dashboard, name="thesis_dashboard"),
     path("thesis/", views.thesis_dashboard, name="thesis_dashboard2"),
+    path("supervisors/", views.supervisors, name="supervisors"),
+    path("supervisors/<int:pk>/", views.supervisor_detail, name="supervisor_detail"),
     path("fee-statement/", TemplateView.as_view(template_name="accounts/fee_statement.html"), name="fee_statement"),
     path("receipts/", views.receipts, name="receipts"),
     path("receipts/<int:pk>/", views.receipt_detail, name="receipt_detail"),
