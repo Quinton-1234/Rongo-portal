@@ -110,3 +110,26 @@ class AcademicRequisition(models.Model):
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="reviewed_requisitions")
     def __str__(self):
         return f"{self.student} - {self.req_type} - {self.status}"
+
+
+class Payment(models.Model):
+    STATUS_CHOICES = [("pending", "Pending Verification"), ("verified", "Verified"), ("rejected", "Rejected")]
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="payments")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    method = models.CharField(max_length=50, default="M-Pesa")
+    reference = models.CharField(max_length=100, blank=True, help_text="M-Pesa code / Bank slip no")
+    proof = models.FileField(upload_to="payment_proofs/", null=True, blank=True)
+    receipt_number = models.CharField(max_length=50, blank=True, unique=True)
+    admin_comment = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    verified_at = models.DateTimeField(null=True, blank=True)
+    def save(self, *args, **kwargs):
+        if self.status == "verified" and not self.receipt_number:
+            import uuid
+            self.receipt_number = f"RCPT-{uuid.uuid4().hex[:8].upper()}"
+            from django.utils import timezone
+            self.verified_at = timezone.now()
+        super().save(*args, **kwargs)
+    def __str__(self):
+        return f"{self.student} - {self.amount} - {self.status}"

@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition
+from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment
 
 User = get_user_model()
 
@@ -123,14 +123,14 @@ def edit_profile(request):
 @login_required
 def clearance_request(request):
     if request.method == "POST":
-        ClearanceRequest, AcademicRequisition.objects.create(
+        ClearanceRequest, AcademicRequisition, Payment.objects.create(
             student=request.user,
             reason=request.POST.get("reason", "Graduation"),
             department=request.POST.get("department", ""),
             notes=request.POST.get("notes", ""),
         )
         return redirect("clearance_request")
-    my_requests = ClearanceRequest, AcademicRequisition.objects.filter(student=request.user).order_by("-requested_at")
+    my_requests = ClearanceRequest, AcademicRequisition, Payment.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})
 
 
@@ -141,3 +141,17 @@ def academic_requisition(request):
         return redirect("academic_requisition")
     my_requests = AcademicRequisition.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/academic_requisition.html", {"my_requests": my_requests})
+
+
+@login_required
+def receipts(request):
+    if request.method == "POST":
+        Payment.objects.create(student=request.user, amount=request.POST.get("amount") or 0, method=request.POST.get("method", "M-Pesa"), reference=request.POST.get("reference", ""), proof=request.FILES.get("proof"))
+        return redirect("receipts")
+    my_payments = Payment.objects.filter(student=request.user).order_by("-created_at")
+    return render(request, "accounts/receipts.html", {"my_payments": my_payments})
+
+@login_required
+def receipt_detail(request, pk):
+    pay = Payment.objects.get(pk=pk, student=request.user)
+    return render(request, "accounts/receipt_detail.html", {"pay": pay})

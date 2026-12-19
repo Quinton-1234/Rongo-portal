@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>OFFICIAL RECEIPT</h2>
+<p><b>Receipt No:</b> {{ pay.receipt_number }}</p>
+<p><b>Name:</b> {{ pay.student.first_name }} {{ pay.student.last_name }}</p>
+<p><b>Reg No:</b> {{ pay.student.registration_number }}</p>
+<p><b>Amount:</b> KES {{ pay.amount }}</p>
+<p><b>Method:</b> {{ pay.method }} | <b>Reference:</b> {{ pay.reference }}</p>
+<p><b>Date:</b> {{ pay.verified_at|date:"d M Y H:i" }}</p>
+<p><b>Status:</b> {{ pay.status }}</p>
+<button onclick="window.print()">Print Receipt</button>
+{% endblock %}
