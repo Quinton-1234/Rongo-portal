@@ -1,22 +1,5 @@
 {% extends "admin/index.html" %}
-{% load i18n log %}
-{% block sidebar %}
-<div id="recent-actions-module">
-<h2>{% translate 'Recent actions' %}</h2>
-<h3>{% translate 'My actions' %}</h3>
-{% get_admin_log 5 as admin_log for_user user %}
-{% if not admin_log %}
-<p>{% translate 'None available' %}</p>
-{% else %}
-<ul class="actionlist">
-{% for entry in admin_log %}
-<li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
-{% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
-<br>
-{% if entry.content_type %}<span class="mini quiet">{% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}</span>{% endif %}
-</li>
-{% endfor %}
-</ul>
-{% endif %}
-</div>
+{% block content %}
+<div style="background:#fff;padding:16px;border-radius:12px;margin-bottom:20px;border:2px solid #0a4d2e"><h2>Main Administration Modules</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><b>👥 Student Management</b><br><a href="/admin/accounts/user/?is_staff__exact=0">Manage Students →</a></div><div><b>👨‍🏫 Staff Management</b><br><a href="/admin/accounts/user/?is_staff__exact=1">Manage Staff →</a></div><div><b>📝 Academic Requisition</b><br><a href="/admin/accounts/academicrequisition/">Requisitions →</a></div><div><b>🎓 Supervisor Nomination</b><br><a href="/admin/accounts/supervisornomination/">Nominations →</a></div></div></div>
+{{ block.super }}
 {% endblock %}
