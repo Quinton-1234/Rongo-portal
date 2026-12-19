@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile
+from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile, SupervisorNomination
 
 User = get_user_model()
 
@@ -123,14 +123,14 @@ def edit_profile(request):
 @login_required
 def clearance_request(request):
     if request.method == "POST":
-        ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile.objects.create(
+        ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile, SupervisorNomination.objects.create(
             student=request.user,
             reason=request.POST.get("reason", "Graduation"),
             department=request.POST.get("department", ""),
             notes=request.POST.get("notes", ""),
         )
         return redirect("clearance_request")
-    my_requests = ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile.objects.filter(student=request.user).order_by("-requested_at")
+    my_requests = ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES, SupervisorProfile, SupervisorNomination.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})
 
 
@@ -183,3 +183,13 @@ def supervisor_detail(request, pk):
     # students supervised by this supervisor (by name match on Thesis)
     students = Thesis.objects.filter(supervisor__icontains=sup.name)
     return render(request, "accounts/supervisor_detail.html", {"sup": sup, "students": students})
+
+
+@login_required
+def supervisor_nomination(request):
+    if request.method == "POST":
+        sup = SupervisorProfile.objects.get(pk=request.POST.get("supervisor"))
+        SupervisorNomination.objects.create(student=request.user, project_title=request.POST.get("project_title",""), project_details=request.POST.get("project_details",""), supervisor=sup)
+        return redirect("supervisor_nomination")
+    my = SupervisorNomination.objects.filter(student=request.user).order_by("-created_at")
+    return render(request, "accounts/supervisor_nomination.html", {"my": my, "supervisors": SupervisorProfile.objects.all().order_by("name")})

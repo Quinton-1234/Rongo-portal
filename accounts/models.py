@@ -171,3 +171,21 @@ class SupervisorProfile(models.Model):
     bio = models.TextField(blank=True)
     photo = models.FileField(upload_to="supervisors/", null=True, blank=True)
     def __str__(self): return self.name
+
+
+class SupervisorNomination(models.Model):
+    STATUS_CHOICES = [("pending","Pending - Department Review"),("dept_approved","Department Approved - Waiting Supervisor"),("supervisor_approved","Supervisor Approved - Waiting Final Allocation"),("allocated","Allocated - Completed"),("rejected","Rejected")]
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="nominations")
+    project_title = models.CharField(max_length=255)
+    project_details = models.TextField(blank=True)
+    supervisor = models.ForeignKey("SupervisorProfile", on_delete=models.SET_NULL, null=True, related_name="nominations")
+    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default="pending")
+    admin_comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        # On Final Allocation, auto-set Thesis supervisor
+        if self.status == "allocated" and self.supervisor:
+            for th in Thesis.objects.filter(student=self.student):
+                th.supervisor = self.supervisor.name; th.save()
+    def __str__(self): return f"{self.student} -> {self.supervisor} - {self.status}"

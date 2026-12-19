@@ -1,6 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Supervisor Nomination</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+<h2>Supervisor Nomination - Research Section</h2>
+<form method="post">{% csrf_token %}
+<label>Project Title</label><input name="project_title" required><br>
+<label>Project Details</label><textarea name="project_details"></textarea><br>
+<label>Select Supervisor</label><select name="supervisor" required>{% for s in supervisors %}<option value="{{ s.pk }}">{{ s.name }} - {{ s.department }} - {{ s.expertise }}</option>{% endfor %}</select><br>
+<button type="submit">Submit Nomination</button>
+</form>
+<h3>My Nominations</h3>
+{% for n in my %}
+<p><b>{{ n.project_title }}</b> - Supervisor: {{ n.supervisor.name }} - <b>{{ n.status }}</b> {% if n.status == "allocated" %} ✅ Final Supervisor Allocated - Confirmed {% endif %} {% if n.admin_comment %}<br>Comment: {{ n.admin_comment }}{% endif %}</p>
+{% empty %}<p>No nominations yet.</p>{% endfor %}
 {% endblock %}
