@@ -4,4 +4,14 @@
 {% if q %}{% if found %}<p><b>Found:</b> {{found.registration_number}} - {{found.first_name}} {{found.last_name}}<br>Clearance: {% for c in found_clearance %}{{c.status}} {% endfor %}<br>Requisition: {% for r in found_requisition %}{{r.status}} {% endfor %}<br>Nomination: {% for n in found_nomination %}{{n.status}} {% endfor %}</p>{% else %}<p>Not found: {{q}}</p>{% endif %}{% endif %}</div>
 <div class="card"><h3>PENDING APPROVALS</h3><div class="grid"><div>Clearance Pending<div class="num">{{clearance_pending}}</div></div><div>Requisition Pending<div class="num">{{requisition_pending}}</div></div><div>Nomination Pending<div class="num">{{nomination_pending}}</div></div><div>Supervisors Active<div class="num">{{supervisors_active}}</div></div></div><p>Students: {{total_students}} | Staff: {{total_staff}}</p></div>
 <div class="card"><h3>Bulk Approval Centre</h3><p>Approve or reject multiple requests at once.</p><a href="{% url 'bulk_approve' %}"><button>Open Bulk Approval Centre →</button></a></div>
-</body></html>
+
+<div class="card"><h3>Main Administration Modules</h3><div class="grid">
+<div><b>👥 Student Management</b><br><a href="/admin/accounts/user/">Manage Students →</a></div>
+<div><b>👨‍🏫 Staff Management</b><br><a href="/admin/accounts/user/?is_staff__exact=1">Manage Staff →</a></div>
+<div><b>📚 Academic Management</b><br><a href="/admin/accounts/thesis/">Thesis →</a></div>
+<div><b>📝 Academic Requisition</b><br><a href="/bulk-approve/">Bulk Approve →</a></div>
+<div><b>🎓 Supervisor Nomination</b><br><a href="/bulk-approve/">Bulk Approve →</a></div>
+<div><b>📋 Examinations</b><br><a href="/admin/">Examinations →</a></div>
+<div><b>🗓️ Timetable</b><br><a href="/admin/">Timetable →</a></div>
+<div><b>⚙️ System Settings</b><br><a href="/admin/">Settings →</a></div>
+</div></div></body></html>
