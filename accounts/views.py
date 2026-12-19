@@ -11,7 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
-from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment
+from .models import ExamCardRequest, Unit, ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES
 
 User = get_user_model()
 
@@ -123,14 +123,14 @@ def edit_profile(request):
 @login_required
 def clearance_request(request):
     if request.method == "POST":
-        ClearanceRequest, AcademicRequisition, Payment.objects.create(
+        ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES.objects.create(
             student=request.user,
             reason=request.POST.get("reason", "Graduation"),
             department=request.POST.get("department", ""),
             notes=request.POST.get("notes", ""),
         )
         return redirect("clearance_request")
-    my_requests = ClearanceRequest, AcademicRequisition, Payment.objects.filter(student=request.user).order_by("-requested_at")
+    my_requests = ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, STAGES.objects.filter(student=request.user).order_by("-requested_at")
     return render(request, "accounts/clearance_request.html", {"my_requests": my_requests})
 
 
@@ -155,3 +155,19 @@ def receipts(request):
 def receipt_detail(request, pk):
     pay = Payment.objects.get(pk=pk, student=request.user)
     return render(request, "accounts/receipt_detail.html", {"pay": pay})
+
+
+@login_required
+def thesis_dashboard(request):
+    thesis = Thesis.objects.filter(student=request.user).first()
+    if request.method == "POST" and not thesis:
+        thesis = Thesis.objects.create(student=request.user, title=request.POST.get("title",""), supervisor=request.POST.get("supervisor",""))
+        for i, s in enumerate(STAGES):
+            ThesisStage.objects.create(thesis=thesis, name=s, order=i)
+        return redirect("thesis_dashboard")
+    if request.method == "POST" and thesis and "stage_id" in request.POST:
+        st = ThesisStage.objects.get(pk=request.POST.get("stage_id"), thesis=thesis)
+        if request.FILES.get("file"): st.file = request.FILES.get("file")
+        if request.POST.get("status"): st.status = request.POST.get("status")
+        st.save(); return redirect("thesis_dashboard")
+    return render(request, "accounts/thesis_dashboard.html", {"thesis": thesis})

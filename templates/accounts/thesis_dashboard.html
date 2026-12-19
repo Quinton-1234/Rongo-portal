@@ -1,6 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Thesis Dashboard</h2>
-<p>This page is coming soon.</p>
-<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+{% if not thesis %}
+<form method="post">{% csrf_token %}
+<label>Thesis Title</label><input name="title" required><br>
+<label>Supervisor</label><input name="supervisor"><br>
+<button type="submit">Create My Thesis</button>
+</form>
+{% else %}
+<h3>{{ thesis.title }}</h3>
+<p>Supervisor: {{ thesis.supervisor }}</p>
+<p><b>Progress: {{ thesis.progress }}%</b></p>
+<div style="background:#eee;height:20px"><div style="background:green;height:20px;width:{{ thesis.progress }}%"></div></div>
+{% for s in thesis.stages.all %}
+<form method="post" enctype="multipart/form-data" style="border:1px solid #ccc;padding:10px;margin:10px 0">{% csrf_token %}
+<input type="hidden" name="stage_id" value="{{ s.pk }}">
+<b>{{ s.name }}</b> - {{ s.status }} {% if s.file %}<a href="{{ s.file.url }}">View File</a>{% endif %}
+<select name="status"><option value="not_started" {% if s.status == "not_started" %}selected{% endif %}>Not Started</option><option value="in_progress" {% if s.status == "in_progress" %}selected{% endif %}>In Progress</option><option value="completed" {% if s.status == "completed" %}selected{% endif %}>Completed</option></select>
+<input type="file" name="file"><button type="submit">Update</button>
+{% if s.comment %}<p>Feedback: {{ s.comment }}</p>{% endif %}
+</form>
+{% endfor %}
+{% endif %}
 {% endblock %}

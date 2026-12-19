@@ -133,3 +133,29 @@ class Payment(models.Model):
         super().save(*args, **kwargs)
     def __str__(self):
         return f"{self.student} - {self.amount} - {self.status}"
+
+
+STAGES = ["Proposal","Chapter 1","Chapter 2","Chapter 3","Chapter 4","Chapter 5","Defense"]
+class Thesis(models.Model):
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="theses")
+    title = models.CharField(max_length=255, blank=True)
+    supervisor = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    @property
+    def progress(self):
+        total = self.stages.count()
+        if not total: return 0
+        done = self.stages.filter(status="completed").count()
+        return int(done * 100 / total)
+    def __str__(self): return f"{self.student} - {self.title or 'Thesis'}"
+
+class ThesisStage(models.Model):
+    STATUS_CHOICES = [("not_started","Not Started"),("in_progress","In Progress"),("completed","Completed")]
+    thesis = models.ForeignKey(Thesis, on_delete=models.CASCADE, related_name="stages")
+    name = models.CharField(max_length=100)
+    order = models.IntegerField(default=0)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="not_started")
+    file = models.FileField(upload_to="thesis/", null=True, blank=True)
+    comment = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta: ordering = ["order"]

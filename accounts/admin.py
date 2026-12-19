@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils import timezone
-from .models import ClearanceRequest, AcademicRequisition, Payment, User, ExamCardRequest
+from .models import ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, User, ExamCardRequest
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -41,7 +41,7 @@ class ExamCardRequestAdmin(admin.ModelAdmin):
     def reject_requests(self, request, queryset):
         queryset.update(status="rejected", reviewed_at=timezone.now(), reviewed_by=request.user)
 
-from .models import ClearanceRequest, AcademicRequisition, Payment, Unit
+from .models import ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, Unit
 
 @admin.register(Unit)
 class UnitAdmin(admin.ModelAdmin):
@@ -67,3 +67,11 @@ class PaymentAdmin(admin.ModelAdmin):
     list_display = ("student", "amount", "method", "reference", "status", "receipt_number", "created_at")
     list_filter = ("status", "method")
     search_fields = ("student__username", "student__registration_number", "reference", "receipt_number")
+
+@admin.register(Thesis)
+class ThesisAdmin(admin.ModelAdmin):
+    list_display = ("student", "title", "supervisor", "progress", "created_at")
+@admin.register(ThesisStage)
+class ThesisStageAdmin(admin.ModelAdmin):
+    list_display = ("thesis", "name", "status", "updated_at")
+    list_filter = ("status", "name")
