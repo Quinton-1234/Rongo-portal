@@ -225,7 +225,7 @@ def bulk_approve(request):
         action = request.POST.get('action')
         Model = {'clearance': ClearanceRequest, 'requisition': AcademicRequisition, 'nomination': SupervisorNomination}.get(kind)
         if Model and ids:
-            Model.objects.filter(id__in=ids).update(status='approved' if action=='approve' else 'rejected')
+            Model.objects.filter(id__in=ids).update(status=('allocated' if kind=='nomination' else 'approved') if action=='approve' else 'rejected')
         return redirect('bulk_approve')
     return render(request, 'accounts/bulk_approve.html', {
         'clearances': ClearanceRequest.objects.filter(status='pending'),
