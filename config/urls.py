@@ -12,6 +12,4 @@ urlpatterns = [
     path("admin-portal/", views.admin_portal, name="admin_portal"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
-    path("students/", views.student_list, name="student_list"),
-    path("staff/", views.staff_list, name="staff_list"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
