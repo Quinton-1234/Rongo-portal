@@ -11,6 +11,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import get_user_model
 from .forms import RegistrationForm, RegistrationLoginForm
 from .tokens import email_verification_token
+from .models import ExamCardRequest
 
 User = get_user_model()
 
