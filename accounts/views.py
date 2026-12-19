@@ -193,3 +193,42 @@ def supervisor_nomination(request):
         return redirect("supervisor_nomination")
     my = SupervisorNomination.objects.filter(student=request.user).order_by("-created_at")
     return render(request, "accounts/supervisor_nomination.html", {"my": my, "supervisors": SupervisorProfile.objects.all().order_by("name")})
+
+from django.contrib.admin.views.decorators import staff_member_required
+
+@staff_member_required
+def admin_dashboard(request):
+    q = request.GET.get('q','').strip()
+    found = None
+    if q:
+        found = User.objects.filter(username__icontains=q).first()
+    ctx = {
+        'total_students': User.objects.filter(is_staff=False).count(),
+        'total_staff': User.objects.filter(is_staff=True).count(),
+        'clearance_pending': ClearanceRequest.objects.filter(status='pending').count(),
+        'requisition_pending': AcademicRequisition.objects.filter(status='pending').count(),
+        'nomination_pending': SupervisorNomination.objects.filter(status='pending').count(),
+        'supervisors_active': SupervisorProfile.objects.count(),
+        'q': q, 'found': found,
+    }
+    if found:
+        ctx['found_clearance'] = ClearanceRequest.objects.filter(student=found).order_by('-id')[:3]
+        ctx['found_requisition'] = AcademicRequisition.objects.filter(student=found).order_by('-id')[:3]
+        ctx['found_nomination'] = SupervisorNomination.objects.filter(student=found).order_by('-id')[:3]
+    return render(request, 'accounts/admin_dashboard.html', ctx)
+
+@staff_member_required
+def bulk_approve(request):
+    if request.method == 'POST':
+        kind = request.POST.get('kind')
+        ids = request.POST.getlist('ids')
+        action = request.POST.get('action')
+        Model = {'clearance': ClearanceRequest, 'requisition': AcademicRequisition, 'nomination': SupervisorNomination}.get(kind)
+        if Model and ids:
+            Model.objects.filter(id__in=ids).update(status='approved' if action=='approve' else 'rejected')
+        return redirect('bulk_approve')
+    return render(request, 'accounts/bulk_approve.html', {
+        'clearances': ClearanceRequest.objects.filter(status='pending'),
+        'requisitions': AcademicRequisition.objects.filter(status='pending'),
+        'nominations': SupervisorNomination.objects.filter(status='pending'),
+    })

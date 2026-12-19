@@ -4,6 +4,8 @@ from django.contrib.auth.views import LogoutView, PasswordResetDoneView, Passwor
 from . import views
 
 urlpatterns = [
+    path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+    path("bulk-approve/", views.bulk_approve, name="bulk_approve"),
     path("register/", views.register, name="register"),
     path("verify/<uidb64>/<token>/", views.verify_email, name="verify-email"),
     path("login/", views.PortalLoginView.as_view(), name="login"),
