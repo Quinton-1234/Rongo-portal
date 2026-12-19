@@ -1,0 +1,24 @@
+:root{--primary:#14532d;--accent:#16a34a}
+#header{background:var(--primary);padding:16px}
+#site-name a{font-size:20px;font-weight:800}
+.module h2,.module caption{background:var(--primary);border-radius:8px 8px 0 0;padding:12px;font-size:16px}
+.module table td,.module table th{padding:14px 10px;font-size:15px}
+.button,input[type=submit]{border-radius:999px!important;padding:12px 20px!important;font-size:16px!important;background:var(--accent)!important}
+#content{padding:16px}
+@media (min-width:769px){
+  #content{max-width:1200px;margin:0 auto}
+  .dashboard .module{border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+}
+@media (max-width:768px){
+  #header{padding:12px}
+  #site-name a{font-size:17px}
+  #content{padding:10px}
+  .module table, #result_list{display:block;overflow-x:auto;white-space:nowrap}
+  .button, input[type=submit], .addlink, .changelink{display:block!important;width:100%!important;text-align:center;padding:14px!important;font-size:17px!important;margin:8px 0!important}
+  #changelist-filter{float:none!important;width:100%!important;margin:0 0 12px 0}
+  #toolbar{float:none!important}
+  #toolbar input[type=text]{width:100%!important;padding:12px!important;font-size:16px}
+  #nav-sidebar{width:100%!important}
+  .breadcrumbs{font-size:13px;padding:10px}
+  .form-row input, .form-row select, .form-row textarea{width:100%!important;max-width:100%!important;padding:12px!important;font-size:16px}
+}
