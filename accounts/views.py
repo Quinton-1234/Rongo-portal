@@ -81,7 +81,7 @@ def exam_card(request):
     _ymap = {"First Year":"Year 1","Second Year":"Year 2","Third Year":"Year 3","Fourth Year":"Year 4","Year 1":"Year 1","Year 2":"Year 2","Year 3":"Year 3","Year 4":"Year 4"}
     _ynorm = _ymap.get(request.user.year_of_study, request.user.year_of_study)
     units = Unit.objects.filter(programme__iexact=request.user.programme, year_of_study__in=[request.user.year_of_study, _ynorm])
-    return render(request, "accounts/pages/exam_card.html", {"can_download": can_download, "exam_pending": pending, "exam_approved": approved})
+    return render(request, "accounts/pages/exam_card.html", {"can_download": can_download, "exam_pending": pending, "exam_approved": approved, "units": units})
 
 @login_required
 def request_exam_card(request):
