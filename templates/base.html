@@ -26,14 +26,14 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-ra
 <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
 <a href="{% url 'course_registration' %}">📚 Course Registration</a>
 <a href="{% url 'services_dashboard' %}">🧩 Services</a>
-<a href="{% url 'fees' %}">💳 Fees &amp; Payments</a>
+<a href="{% url 'fee_statement' %}">💳 Fees &amp; Payments</a>
 <a href="{% url 'timetable' %}">🗓️ Timetable</a>
-<a href="{% url 'notices' %}">🔔 Notices</a>
-<a href="{% url 'settings' %}">⚙️ Settings</a>
-<a href="{% url 'help' %}">❓ Help</a>
-<a href="{% url 'logout' %}">🚪 Logout</a></nav>
+<a href="#">🔔 Notices</a>
+<a href="{% url 'settings_page' %}">⚙️ Settings</a>
+<a href="#">❓ Help</a>
+<a href="#">🚪 Logout</a></nav>
 <div class="main">
-<div class="mnav"><a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'course_registration' %}">Courses</a><a href="{% url 'services_dashboard' %}">Services</a><a href="{% url 'fees' %}">Fees</a><a href="{% url 'timetable' %}">Timetable</a><a href="{% url 'notices' %}">Notices</a></div>
+<div class="mnav"><a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'course_registration' %}">Courses</a><a href="{% url 'services_dashboard' %}">Services</a><a href="{% url 'fee_statement' %}">Fees</a><a href="{% url 'timetable' %}">Timetable</a><a href="#">Notices</a></div>
 <div class="topbar"><div><b>Welcome, {{ user.first_name|default:user.username }}</b><br><span>Semester 1 • Year 1 • {{ user.programme|default:"" }}</span></div><div>👤</div></div>
 {% if messages %}{% for m in messages %}<p class="card">{{ m }}</p>{% endfor %}{% endif %}
 {% block content %}{% endblock %}
