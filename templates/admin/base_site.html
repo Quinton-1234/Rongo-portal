@@ -1,7 +1,6 @@
-<link rel="stylesheet" href="{% static 'css/rongo-theme.css' %}">
 {% load static %}
 {% extends "admin/base.html" %}
-{% block extrastyle %}{{ block.super }}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/rongo-theme.css' %}">
 <style>
 /* RESPONSIVE TRIGGERS - Django Admin */
 #container{ min-width:0 !important; }
