@@ -1,7 +1,10 @@
+import csv
 from django.contrib import admin
+from django.db.models import Q
+from django.http import HttpResponse
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils import timezone
-from .models import ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, SupervisorProfile, SupervisorNomination, User, ExamCardRequest
+from .models import ClearanceRequest, AcademicRequisition, Payment, Thesis, ThesisStage, SupervisorProfile, SupervisorNomination, User, ExamCardRequest, CourseRegistration
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -86,3 +89,33 @@ class SupervisorNominationAdmin(admin.ModelAdmin):
     list_display = ("student", "project_title", "supervisor", "status", "created_at")
     list_filter = ("status", "supervisor")
     search_fields = ("student__username", "project_title")
+
+
+@admin.register(CourseRegistration)
+class CourseRegistrationAdmin(admin.ModelAdmin):
+    list_display = ("student_name", "registration_number", "unit", "programme", "registered_at")
+    list_filter = ("unit", "student__programme")
+    search_fields = ("student__first_name", "student__last_name", "student__registration_number", "unit__code")
+    actions = ["export_attendance_csv"]
+    def student_name(self, obj): return obj.student.get_full_name() or obj.student.email
+    def registration_number(self, obj): return obj.student.registration_number
+    def programme(self, obj): return obj.student.programme
+    def get_queryset(self, request):
+        qs = super().get_queryset(request).select_related("student", "unit")
+        if request.user.is_superuser or getattr(request.user, "role", "") in ("admin", "Administrator"):
+            return qs
+        if getattr(request.user, "role", "") == "lecturer":
+            name = (request.user.get_full_name() or "").strip()
+            if name:
+                return qs.filter(Q(unit__lecturer__iexact=name) | Q(unit__lecturer__icontains=name))
+            return qs.none()
+        return qs
+    def export_attendance_csv(self, request, queryset):
+        resp = HttpResponse(content_type="text/csv")
+        resp["Content-Disposition"] = "attachment; filename=attendance.csv"
+        w = csv.writer(resp)
+        w.writerow(["Unit", "Lecturer", "Student Name", "Reg No", "Programme", "Signature"])
+        for r in queryset.select_related("student", "unit"):
+            w.writerow([f"{r.unit.code} - {r.unit.title}", r.unit.lecturer, r.student.get_full_name(), r.student.registration_number, r.student.programme, ""])
+        return resp
+    export_attendance_csv.short_description = "Export attendance list (CSV)"
