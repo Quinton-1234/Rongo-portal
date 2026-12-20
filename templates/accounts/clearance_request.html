@@ -31,9 +31,9 @@ select,input,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-ra
 </form>
 </div>
 <div class="card"><h3 style="margin:0">My Requests</h3>
-{% for r in my_requests %}
+{% for r in my_requests %}{% if r.reason %}
 <div class="req"><span class="badge {{ r.status }}">{{ r.status }}</span><b>{{ r.reason }}</b><p class="muted">{{ r.department|default:"All Departments" }}</p><p class="muted">{{ r.created_at|date:"d M Y" }}{% if r.notes %} • {{ r.notes }}{% endif %}</p></div>
-{% empty %}<p class="muted">No requests yet.</p>{% endfor %}
+{% endif %}{% empty %}<p class="muted">No requests yet.</p>{% endfor %}
 </div>
 </div>
 {% endblock %}
