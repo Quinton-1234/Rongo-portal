@@ -1,36 +1,61 @@
-{% extends "base.html" %}
-{% block content %}
-<h2>Services Dashboard - Welcome, {{ user.first_name|default:user.username }}</h2>
-<h3>🎓 ACADEMIC</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
-<a href="{% url 'course_registration' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📚 Course Registration</b></a>
-<a href="{% url 'timetable' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🗓️ Timetable</b></a>
-<a href="{% url 'academic_requisition' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📝 Academic Requisition</b></a>
-<a href="{% url 'evaluations' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>⭐ Course Evaluations</b></a>
-<a href="{% url 'gown' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🎓 Gown & Graduation Request</b></a>
-<a href="{% url 'clearance_request' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>✅ Clearance Request</b></a>
+{% load static %}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services - Rongo University</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f1f5f9;padding-bottom:90px}
+.top{background:#0a7a42;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.top .logo{width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.top b{font-size:15px;line-height:1.1}.top small{font-size:11px;opacity:.9}
+.top .sp{flex:1}.top .ic{font-size:20px}.top .av{width:34px;height:34px;background:#fff;color:#0a7a42;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.welcome{background:#fff;border-radius:16px;overflow:hidden;display:flex;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.welcome .l{flex:1;padding:16px}.welcome .r{width:38%;background:linear-gradient(135deg,#0a7a42,#0e9a55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.welcome .av2{width:44px;height:44px;border-radius:50%;background:#e6f4ec;color:#0a7a42;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin-bottom:8px}
+.welcome h2{font-size:19px}.welcome p{font-size:12px;color:#64748b;margin-top:4px}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.stat b{font-size:20px}.stat span{display:block;font-size:11px;color:#64748b;margin-top:2px}
+.sec{font-size:11px;letter-spacing:.12em;color:#94a3b8;font-weight:800;margin:16px 2px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card .ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.card b{font-size:13px;line-height:1.2}.card small{font-size:11px;color:#64748b;line-height:1.3}.card .arr{font-size:12px;color:#94a3b8}
+.g1{background:#e6f4ec}.g2{background:#e0f2fe}.g3{background:#fef3c7}.g4{background:#ede9fe}.g5{background:#ffe4e6}.g6{background:#dcfce7}
+.quick{display:flex;gap:10px;margin-top:14px}.quick a{flex:1;text-align:center;background:#0a7a42;color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:700}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#0a7a42;display:flex;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom a{flex:1;text-align:center;color:#d1fae5;text-decoration:none;font-size:11px}.bottom a.active{color:#fff;font-weight:800}.bottom a span{display:block;font-size:19px}
+@media(min-width:700px){.wrap{max-width:760px}.grid{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body>
+<div class="top"><div class="logo">🎓</div><div><b>Rongo University</b><br><small>Student Information Portal</small></div><div class="sp"></div><div class="ic">🔔</div><div class="av">{{ user.first_name|default:"E"|slice:":1" }}</div></div>
+<div class="wrap">
+<div class="welcome"><div class="l"><div class="av2">{{ user.first_name|default:"E"|slice:":1" }}</div><h2>Welcome, {{ user.first_name|default:"Emmanuel" }}</h2><p>Student Portal | Rongo University<br>Continue your academic journey</p></div><div class="r">🏫</div></div>
+<div class="stats"><div class="stat"><b>6</b><span>Academic Services</span></div><div class="stat"><b>3</b><span>Thesis Services</span></div><div class="stat"><b>2</b><span>Requests Pending</span></div></div>
+<div class="sec">ACADEMIC</div>
+<div class="grid">
+<a class="card" href="{% url 'course_registration' %}"><div class="ico g1">📝</div><b>Course Registration</b><small>Register for semester courses</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'timetable' %}"><div class="ico g2">🗓️</div><b>Timetable</b><small>View your class schedule</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'academic_requisition' %}"><div class="ico g3">📄</div><b>Academic Requisition</b><small>Request academic documents</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'evaluations' %}"><div class="ico g4">⭐</div><b>Course Evaluations</b><small>Evaluate your courses</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'gown' %}"><div class="ico g5">🎓</div><b>Gown & Graduation</b><small>Graduation requests</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'clearance' %}"><div class="ico g6">✅</div><b>Clearance Request</b><small>Submit clearance</small><span class="arr">›</span></a>
 </div>
-<h3>📖 THESIS</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
-<a href="{% url 'supervisor_nomination' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>👨‍🏫 Supervisor Nomination</b></a>
-<a href="{% url 'supervisor_profile' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>👤 Supervisor Profile</b></a>
-<a href="{% url 'thesis_dashboard' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📖 Thesis Dashboard</b></a>
+<div class="sec">THESIS</div>
+<div class="grid">
+<a class="card" href="{% url 'supervisor_nomination' %}"><div class="ico g1">👤</div><b>Supervisor Nomination</b><small>Nominate your supervisor</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'supervisor_profile' %}"><div class="ico g2">👨‍🏫</div><b>Supervisor Profile</b><small>View supervisor details</small><span class="arr">›</span></a>
+<a class="card" href="{% url 'thesis_dashboard' %}"><div class="ico g3">📊</div><b>Thesis Dashboard</b><small>Track thesis progress</small><span class="arr">›</span></a>
 </div>
-<h3>💰 FINANCIAL</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
-<a href="{% url 'pay_fee' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>💳 Pay Fee</b></a>
-<a href="{% url 'fee_statement' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🧾 Fee Statement</b></a>
-<a href="{% url 'receipts' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🧾 Receipts</b></a>
+<div class="sec">QUICK LINKS</div>
+<div class="quick"><a href="{% url 'fee_statement' %}">Fee Statement</a><a href="{% url 'transcript' %}">Transcript</a></div>
+<div class="quick"><a href="{% url 'exam_card' %}">Exam Card</a><a href="{% url 'pay_fee' %}">Pay Fee</a></div>
 </div>
-<h3>📝 EXAMINATION</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
-<a href="{% url 'exam_card' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🪪 Exam Card</b></a>
-<a href="{% url 'transcript' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📜 Transcript</b></a>
-</div>
-<h3>⚙️ ACCOUNT</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
-<a href="{% url 'settings_page' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>⚙️ Settings</b></a>
-<a href="{% url 'rules' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>📜 Rules</b></a>
-<a href="{% url 'logout' %}" style="border:1px solid #ddd;padding:16px;border-radius:10px;text-decoration:none;color:#111"><b>🚪 Log Out</b></a>
-</div>
-{% endblock %}
+<nav class="bottom">
+<a class="active" href="{% url 'services_dashboard' %}"><span>🏠</span>Home</a>
+<a href="{% url 'course_registration' %}"><span>📚</span>Academic</a>
+<a href="{% url 'thesis_dashboard' %}"><span>📖</span>Thesis</a>
+<a href="{% url 'clearance' %}"><span>📋</span>Requests</a>
+<a href="{% url 'settings_page' %}"><span>👤</span>Profile</a>
+</nav>
+</body></html>
