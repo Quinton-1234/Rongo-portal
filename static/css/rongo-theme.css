@@ -1,0 +1,10 @@
+
+:root{--rongo:#08331f;--rongo-light:#0d422e;--rongo-gold:#d4af37;--bg:#eef2ef;--card:#ffffff;--text:#10201a}
+body{background:var(--bg) !important;color:var(--text) !important}
+a{color:var(--rongo-light)}
+header, nav, .navbar, .header, #header{background:var(--rongo) !important;color:#fff !important}
+button, .btn, .btn-primary, input[type=submit]{background:var(--rongo) !important;border-color:var(--rongo) !important;color:#fff !important}
+button:hover, .btn:hover{background:var(--rongo-light) !important}
+.card, .module, .dashboard-card{background:var(--card) !important;border:1px solid #dde6e0 !important;border-left:4px solid var(--rongo-gold) !important;border-radius:14px !important}
+h1,h2,h3{color:var(--rongo) !important}
+hr, .gold-line{border-color:var(--rongo-gold) !important}
