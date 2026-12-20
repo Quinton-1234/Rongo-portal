@@ -243,3 +243,20 @@ def admin_portal(request):
     if request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser):
         return redirect('admin_dashboard')
     return redirect('admin_login')
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import CourseRegistration, Unit
+
+@login_required
+def course_registration(request):
+    units = Unit.objects.filter(programme=request.user.programme, year_of_study=request.user.year_of_study, semester=request.user.semester).order_by("code")
+    if not units.exists():
+        units = Unit.objects.all().order_by("code")
+    if request.method == "POST":
+        unit = get_object_or_404(Unit, id=request.POST.get("unit_id"))
+        reg, created = CourseRegistration.objects.get_or_create(student=request.user, unit=unit)
+        if not created:
+            reg.delete()
+        return redirect("course_registration")
+    rid = set(CourseRegistration.objects.filter(student=request.user, unit__in=units).values_list("unit_id", flat=True))
+    return render(request, "accounts/course_registration.html", {"units": units, "registered_ids": rid, "total_units": len(rid), "total_credits": len(rid) * 3})

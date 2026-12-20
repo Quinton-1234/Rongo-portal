@@ -24,7 +24,7 @@ urlpatterns = [
     path('gown/', views.gown, name='gown'),
     path('rules/', views.rules, name='rules'),
     path('settings/', views.settings_page, name='settings_page'),
-    path("course-registration/", TemplateView.as_view(template_name="accounts/course_registration.html"), name="course_registration"),
+    path("course-registration/", views.course_registration, name="course_registration"),
     path("academic-requisition/", views.academic_requisition, name="academic_requisition"),
     path("clearance-request/", views.clearance_request, name="clearance_request"),
     path("supervisor-nomination/", views.supervisor_nomination, name="supervisor_nomination"),
