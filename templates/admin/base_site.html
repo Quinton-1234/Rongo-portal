@@ -1,9 +1,49 @@
 {% extends "admin/base.html" %}
-{% load static %}
-{% block title %}Rongo Admin | {{ title }}{% endblock %}
-{% block branding %}
-<h1 id="site-name"><a href="{% url 'admin:index' %}">🎓 RONGO UNIVERSITY <span style="font-weight:400;font-size:14px">Admin Portal</span></a></h1>
-{% endblock %}
-{% block extrastyle %}
-<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+{% block extrastyle %}{{ block.super }}
+<style>
+/* RESPONSIVE TRIGGERS - Django Admin */
+#container{ min-width:0 !important; }
+#content{ min-width:0 !important; overflow-x:hidden; }
+#content-main{ min-width:0 !important; }
+.module table{ min-width:520px; }
+.module{ overflow-x:auto !important; }
+
+/* TABLET */
+@media (max-width:1024px){
+  #nav-sidebar{ width:200px !important; }
+  #content{ margin-left:200px !important; }
+}
+
+/* PHONE - hide sidebar, content full width */
+@media (max-width:768px){
+  #nav-sidebar{
+    position:fixed !important; left:-280px !important; top:0; height:100vh;
+    width:260px !important; z-index:1000; transition:left .3s; margin:0 !important;
+  }
+  #nav-sidebar.open{ left:0 !important; }
+  #content, #content-main{ margin-left:0 !important; width:100% !important; padding:12px !important; }
+  #header{ flex-wrap:wrap; }
+  .object-tools{ float:none !important; margin:10px 0 !important; }
+  .object-tools li{ display:block; margin-bottom:6px; }
+  #changelist .actions{ flex-wrap:wrap; }
+}
+@media (max-width:480px){
+  #content{ padding:10px !important; }
+  .module table{ font-size:13px; min-width:480px; }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.createElement('button');
+  btn.textContent = '☰ Menu';
+  btn.style.cssText = 'display:none;margin:10px;padding:8px 12px;background:#0b6b3a;color:#fff;border:0;border-radius:6px;';
+  btn.onclick = function(){ document.getElementById('nav-sidebar').classList.toggle('open'); };
+  var style = document.createElement('style');
+  style.textContent = '@media(max-width:768px){ #admin-menu-btn{display:block !important} }';
+  document.head.appendChild(style);
+  btn.id = 'admin-menu-btn';
+  var header = document.getElementById('header');
+  if(header) header.after(btn);
+});
+</script>
 {% endblock %}
