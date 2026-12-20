@@ -1,7 +1,18 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 {% block content %}
-<h2>Supervisors</h2>
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 90px;font-family:system-ui}
+.top{background:#0f7a4d;color:#fff;border-radius:18px;padding:20px}
+.top h2{margin:0;font-size:22px}.top p{margin:6px 0 0;opacity:.9;font-size:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);display:block;color:#111;text-decoration:none}
+.card b{font-size:16px}.muted{color:#6b7280;font-size:13px;margin:4px 0}
+.back{display:inline-block;margin-bottom:12px;color:#0f7a4d;text-decoration:none;font-weight:600}
+</style>
+<div class="wrap">
+<a class="back" href="{% url 'services_dashboard' %}">← Back to Services</a>
+<div class="top"><h2>Supervisors</h2><p>Find your supervisor and view their profile</p></div>
 {% for s in supervisors %}
-<p><a href="{% url 'supervisor_detail' s.pk %}">{{ s.name }}</a> - {{ s.department }} - {{ s.expertise }}</p>
-{% empty %}<p>No supervisors yet. Admin needs to add them.</p>{% endfor %}
+<a class="card" href="{% url 'supervisor_detail' s.pk %}"><b>{{ s.name }}</b><p class="muted">{{ s.department }} • {{ s.expertise }}</p><p class="muted">{{ s.email }}</p></a>
+{% empty %}<div class="card"><p class="muted">No supervisors yet. Admin needs to add them.</p></div>{% endfor %}
+</div>
 {% endblock %}

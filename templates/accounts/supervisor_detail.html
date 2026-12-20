@@ -1,12 +1,20 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 {% block content %}
-<h2>{{ sup.name }}</h2>
-<p><b>Department:</b> {{ sup.department }}</p>
-<p><b>Email:</b> {{ sup.email }}</p>
-<p><b>Phone:</b> {{ sup.phone }}</p>
-<p><b>Expertise:</b> {{ sup.expertise }}</p>
-<p><b>Office Hours:</b> {{ sup.office_hours }}</p>
-<p>{{ sup.bio }}</p>
-<h3>Students Supervised: {{ students.count }}</h3>
-{% for th in students %}<p>{{ th.student }} - {{ th.title }} - {{ th.progress }}%</p>{% empty %}<p>No students linked yet.</p>{% endfor %}
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 90px;font-family:system-ui}
+.top{background:#0f7a4d;color:#fff;border-radius:18px;padding:20px}
+.top h2{margin:0;font-size:22px}.top p{margin:6px 0 0;opacity:.9;font-size:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.muted{color:#6b7280;font-size:13px;margin:4px 0}
+.back{display:inline-block;margin-bottom:12px;color:#0f7a4d;text-decoration:none;font-weight:600}
+.stu{border-top:1px solid #eee;padding:10px 0}
+</style>
+<div class="wrap">
+<a class="back" href="{% url 'supervisors' %}">← All Supervisors</a>
+<div class="top"><h2>{{ sup.name }}</h2><p>{{ sup.department }}</p></div>
+<div class="card"><p><b>Email:</b> {{ sup.email }}</p><p><b>Phone:</b> {{ sup.phone|default:"-" }}</p><p><b>Expertise:</b> {{ sup.expertise }}</p><p><b>Office Hours:</b> {{ sup.office_hours|default:"-" }}</p><p class="muted">{{ sup.bio }}</p></div>
+<div class="card"><h3 style="margin:0">Students Supervised: {{ students.count }}</h3>
+{% for th in students %}<div class="stu"><b>{{ th.title }}</b><p class="muted">{{ th.student }} • {{ th.progress }}</p></div>{% empty %}<p class="muted">No students linked yet.</p>{% endfor %}
+</div>
+</div>
 {% endblock %}
