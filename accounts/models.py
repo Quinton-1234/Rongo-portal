@@ -189,3 +189,13 @@ class SupervisorNomination(models.Model):
             for th in Thesis.objects.filter(student=self.student):
                 th.supervisor = self.supervisor.name; th.save()
     def __str__(self): return f"{self.student} -> {self.supervisor} - {self.status}"
+
+class CourseRegistration(models.Model):
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="course_registrations")
+    unit = models.ForeignKey("Unit", on_delete=models.CASCADE, related_name="registrations")
+    registered_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        unique_together = ("student", "unit")
+        ordering = ["unit__code"]
+    def __str__(self):
+        return f"{self.student} - {self.unit.code}"
