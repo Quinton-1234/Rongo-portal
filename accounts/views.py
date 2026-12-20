@@ -249,7 +249,11 @@ from .models import CourseRegistration, Unit
 
 @login_required
 def course_registration(request):
-    units = Unit.objects.filter(programme=request.user.programme, year_of_study=request.user.year_of_study, semester=request.user.semester).order_by("code")
+    f = {}
+    if getattr(request.user, "programme", None): f["programme"] = request.user.programme
+    if getattr(request.user, "year_of_study", None): f["year_of_study"] = request.user.year_of_study
+    if getattr(request.user, "semester", None): f["semester"] = request.user.semester
+    units = Unit.objects.filter(**f).order_by("code")
     if not units.exists():
         units = Unit.objects.all().order_by("code")
     if request.method == "POST":
