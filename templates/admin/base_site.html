@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var btn = document.createElement('button');
   btn.textContent = '☰ Menu';
   btn.style.cssText = 'display:none;margin:10px;padding:8px 12px;background:#0b6b3a;color:#fff;border:0;border-radius:6px;';
-  btn.onclick = function(){ var s=document.getElementById('nav-sidebar'); if(s) s.classList.toggle('open'); document.querySelectorAll('[class*="sidebar"],[class*="Sidebar"]').forEach(function(el){ el.classList.toggle('open'); }); };
+  btn.onclick = function(){ var r=document.getElementById('rongo-sidebar'); if(r) r.classList.toggle('open'); var s=document.getElementById('nav-sidebar'); if(s) s.classList.toggle('open'); }; if(s) s.classList.toggle('open'); document.querySelectorAll('[class*="sidebar"],[class*="Sidebar"]').forEach(function(el){ el.classList.toggle('open'); }); };
   var style = document.createElement('style');
   style.textContent = '@media(max-width:768px){ #admin-menu-btn{display:block !important} }';
   document.head.appendChild(style);
