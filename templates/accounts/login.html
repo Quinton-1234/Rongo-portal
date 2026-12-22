@@ -1,3 +1,32 @@
-{% extends "base.html" %}{% block content %}
-<h1>Student login</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Sign in</button></form>
-<p><a href="{% url 'password-reset' %}">Forgot password?</a></p><p>New student? <a href="{% url 'register' %}">Create account</a></p>{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student login - Rongo University</title>
+<style>
+body{margin:0;font-family:system-ui;background:#eef2ef;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;width:100%;max-width:420px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);border-top:6px solid #d4af37}
+.head{background:#08331f;color:#fff;padding:24px;text-align:center}
+.head h1{margin:0;font-size:22px}.head p{margin:6px 0 0;opacity:.85}
+.body{padding:22px}
+label{display:block;font-weight:600;margin:14px 0 6px;color:#08331f}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{width:100%;margin-top:20px;padding:13px;background:#08331f;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#0d422e}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+a{color:#08331f;text-decoration:none}
+.msg{background:#fdecea;padding:10px;border-radius:8px;margin-bottom:10px}
+</style></head>
+<body><div class="card">
+<div class="head"><h1>Student login</h1><p>Sign in to your account</p></div>
+<div class="body">
+{% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+{% if form.errors %}<div class="msg">Invalid registration number or password.</div>{% endif %}
+<form method="post">{% csrf_token %}
+<label>Registration Number</label>
+<input name="username" required autocomplete="username" placeholder="e.g. Zetech University">
+<label>Password</label>
+<input type="password" name="password" required autocomplete="current-password" placeholder="Password">
+<button type="submit">Sign in</button>
+</form>
+<div class="links"><a href="#">Forgot Password?</a><a href="#">Create an account</a></div>
+</div></div></body></html>
