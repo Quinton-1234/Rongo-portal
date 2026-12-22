@@ -23,7 +23,7 @@ a{color:#08331f;text-decoration:none}
 {% if form.errors %}<div class="msg">Invalid registration number or password.</div>{% endif %}
 <form method="post">{% csrf_token %}
 <label>Registration Number</label>
-<input name="username" required autocomplete="username" placeholder="e.g. Zetech University">
+<input name="username" required autocomplete="username" placeholder="e.g. BED/001/2024">
 <label>Password</label>
 <input type="password" name="password" required autocomplete="current-password" placeholder="Password">
 <button type="submit">Sign in</button>
