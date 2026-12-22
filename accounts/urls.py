@@ -1,4 +1,5 @@
 from django.urls import path
+from django.contrib.auth import views as auth_views
 from django.views.generic import TemplateView
 from django.contrib.auth.views import LogoutView, PasswordResetDoneView, PasswordResetCompleteView
 from . import views
@@ -39,4 +40,7 @@ urlpatterns = [
     path("transcript/", TemplateView.as_view(template_name="accounts/transcript.html"), name="transcript"),
     path("services/", TemplateView.as_view(template_name="accounts/services_dashboard.html"), name="services_dashboard"),
     path("profile/edit/", views.edit_profile, name="edit_profile"),
+    path("password-change/", auth_views.PasswordChangeView.as_view(template_name="accounts/password_change.html", success_url="/accounts/password-change/done/"), name="password_change"),
+    path("password-change/done/", auth_views.PasswordChangeDoneView.as_view(template_name="accounts/password_change_done.html"), name="password_change_done"),
+
 ]
