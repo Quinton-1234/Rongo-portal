@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Settings</h1>
+<p>Logged in as {{ user.username }} - {{ user.email }}</p>
+<p>To change password, contact admin.</p>
+<form method="post" action="/accounts/logout/">
+{% csrf_token %}
+<button type="submit" style="background:#b00020;color:#fff;padding:12px 18px;border:0;border-radius:8px;font-weight:700;width:100%;">Log Out</button>
+</form>
+<p><a href="/accounts/dashboard/">Back to Dashboard</a></p>
+{% endblock %}
