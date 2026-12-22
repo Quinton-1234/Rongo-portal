@@ -48,10 +48,10 @@ if os.environ.get('DATABASE_URL', '').strip():
     DATABASES['default'] = dj_database_url.parse(os.environ.get('DATABASE_URL').strip(), conn_max_age=600)
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {'min_length': 5},
+    },
 ]
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
