@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Welcome, {{ user.first_name|default:user.username }} {{ user.last_name|default:'' }}</h2>
+<a href="{% url 'password_change' %}" style="display:inline-block;background:#08331f;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;margin:10px 0;">Change Password</a>
 {% if user.profile_picture %}<img src="{{ user.profile_picture.url }}" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid #2356c8;display:block;margin-bottom:10px;">{% else %}<div style="width:110px;height:110px;border-radius:50%;background:#2356c8;color:white;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:bold;margin-bottom:10px;">{{ user.first_name|default:"?"|slice:":1" }}{{ user.last_name|default:""|slice:":1" }}</div>{% endif %}
 <div style="border:1px solid #ddd;border-radius:12px;padding:20px;max-width:600px;background:#f9fafb">
 <h3>👤 Student Profile - Basic Information</h3>
