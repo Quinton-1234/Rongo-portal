@@ -100,12 +100,16 @@ def rules(request): return render(request, 'accounts/pages/rules.html')
 @login_required
 def settings_page(request): return render(request, 'accounts/pages/settings_page.html')
 
-from django.contrib.auth import logout as auth_logout
+@login_required
+def settings_page(request):
+    return render(request, "accounts/settings.html")
+
+@login_required
 def logout_view(request):
-    if request.method == 'POST' and not request.user.is_staff:
-        return redirect('dashboard')  # Only Admin can edit
-    auth_logout(request)
-    return redirect("login")
+    if request.method == "POST":
+        auth_logout(request)
+        return redirect("login")
+    return render(request, "accounts/settings.html")
 
 
 @login_required
